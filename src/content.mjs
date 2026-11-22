@@ -22,7 +22,7 @@ for (const language of languages) {
     return [heading, lines.join(' ').trim()];
   };
   c.appName = metadata.ios.name;
-  c.description = metadata.ios.promotional_text;
+  c.description = c.homeSearchDescription ?? metadata.ios.promotional_text;
   c.steps = [1,2,3].map(section);
   c.facts = [5,6,7,8].map(section);
   c.faqs[5][1] = [1,2,4].map(index => section(index)[1]).join(' ');
