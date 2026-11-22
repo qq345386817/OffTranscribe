@@ -85,12 +85,12 @@ for (const [locale, c] of Object.entries(content)) {
     const dir = new URL(`.${route}`, out);
     await mkdir(dir, { recursive: true });
     await writeFile(new URL('index.html', dir), layout(locale, page, body, title, description));
-    urls.push(route);
+    urls.push({ route, lastmod: page === 'privacy' ? '2026-11-07' : updated });
   }
 }
 
 await writeFile(new URL('404.html', out), layout('en', '', '<main id="main" class="document wrap"><div class="page-heading"><h1>This page isn’t here.</h1><p><a class="button" href="/">Back to Saidfolio</a></p></div></main>', 'Page not found — Saidfolio', 'Return to Saidfolio.', true));
-await writeFile(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(route => `<url><loc>${origin}${route}</loc><lastmod>${updated}</lastmod></url>`).join('')}</urlset>\n`);
+await writeFile(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(({ route, lastmod }) => `<url><loc>${origin}${route}</loc><lastmod>${lastmod}</lastmod></url>`).join('')}</urlset>\n`);
 await writeFile(new URL('robots.txt', out), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 let commit = process.env.CF_PAGES_COMMIT_SHA;
 if (!commit) { try { commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: new URL('../', import.meta.url), encoding: 'utf8' }).trim(); } catch { commit = null; } }
