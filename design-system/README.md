@@ -1,27 +1,23 @@
 # Saidfolio
 
-Quiet, readable tools for turning a conversation into something useful. This website system aligns with the native app's green accent while preserving its actual icon and international, local-first positioning. It is a new website direction, not a full export of the native UI or a third-party component library.
+Voice-first notes for iPhone, iPad and Mac. The website uses the app’s forest green accent, original icon and approved screenshots.
 
 ## Content fundamentals
 
-Lead with recording → transcription → listening, editing and exporting. Use concrete verbs. Keep Apple system recognition as the default and Whisper as an explicit optional download. Call Turbo experimental. Never invent accuracy, speed, user counts, store availability or zero-network promises. The illustrative transcript is labelled as an illustration and must never look like a real user's recording or a measured result. Unreleased local AI features are not advertised as shipped.
+Lead with recording, then show how to find a quote, revisit the original audio and edit a separate copy. Apple speech recognition runs on-device. Language resources may require a download. Manual notes are available on every supported device. Optional generation requires a compatible, ready Apple model and language. Personal iCloud copies are optional. Label the quote demo as illustrative. Keep the first-release status visible until launch is confirmed.
 
 ## Visual foundations
 
-Use `canvas` around `paper` reading surfaces, `ink` for primary copy and `muted` for secondary copy. The `brand` value is the native light accent. Use `mint` to frame the illustrative transcript, and `deep` only for the privacy section, paired with `paper` headings and `on-deep` body copy. `line` is decorative, not a readable text or control color. Status uses `signal` plus written copy. No gradients, stock photos, invented testimonials, emoji icons or grids of repetitive floating cards.
+`canvas`, `surface-subtle`, `mint` and `paper` set the cadence of the light sections. `ink` and `muted` carry text. `brand` identifies actions, `record` identifies capture and `signal` indicates release status alongside a written label. `deep` and `deep-card` anchor the privacy section, paired with `paper`, `on-deep` and `brand-bright`. `line` and `line-strong` are decorative. Controls also use a distinct readable outline, fill or text treatment. Atmospheric gradients use token colors mixed with transparency. The privacy section mixes `brand-bright` with 12% `paper` to meet the 8.5:1 highlight target on `deep`.
 
-Use the native sans stack, with `display` for short headlines, `section` for section headings, `lead` for introductions and `body` for documents. Keep prose around 65 characters wide. Arabic and Indic text use natural tracking and appropriate line height. Use `metadata` for step numbers and isolated LTR time / format labels. All navigation and disclosures have at least 44px touch targets and a visible `brand` focus ring. Preserve browser zoom, reduced motion, keyboard navigation and native details / summary behavior.
+Use the system sans stack for interface and editorial text, with distinct `display`, `thesis`, `section` and document scales. Keep prose around 65 characters wide. CJK gains line height, long Germanic and Romance words can wrap, and Arabic and Indic scripts use natural tracking. Set time codes, formats and OS versions in isolated LTR with the system mono stack.
 
-Spacing follows the 4px grid: `space-4` for compact insets, `space-6` and `space-8` for panel padding, `space-12` and `space-20` for section separation. Controls use `radius-control`; paper uses `radius-sheet`; only the large preview surround uses `radius-stage`. Limit `shadow-sheet` to the specimen and overlay menu.
+Controls use at least 44px targets and a visible focus ring. Use `radius-pill` for navigation and segments, `radius-control` for buttons, `radius-sheet` for paper, `radius-stage` for stages and `radius-device` for the phone housing. Light shadows delineate floating navigation and paper. Hardware gets deeper, layered shadows. Use `ease-out` with the control and scene durations. Preserve native details, zoom, keyboard navigation and a static reduced-motion layout.
 
 ## Iconography and real assets
 
-Reuse the website's original app PNG files unchanged in production. New diagrams use inline, decorative, 1.6px stroke SVG microphone, document, waveform, shield and arrow symbols. Arrows mirror with reading direction; time codes and format abbreviations remain LTR. Do not imitate Apple's badges or imply endorsement.
-
-The skill's asset importer is unavailable in this environment, so the icon is not copied into this design system's asset library. The editable design boards use the plain Saidfolio wordmark rather than a replacement logo. No font files are required: this system uses operating-system fonts and makes no external font requests.
+Use the original PNG app icon. Show native App captures in CSS frames at their actual aspect ratios. Use thin inline SVG for functional icons and workflow miniatures. Mirror directional arrows with reading direction. Demo photography indicators and transcript examples are illustrative. No stock portraits or fabricated product screenshots.
 
 ## Inventory and consumption
 
-`tokens.json` is the single source for 10 colors, 7 text styles, 8 spacing tokens, 3 radii and one shadow. The website build reads this file and generates its deployable CSS variables. The editable design board installs a token snapshot under its own `ds/offtranscribe/` directory. No JavaScript component bundle is supplied; use semantic native HTML, with static structure styled by these foundations. There is no library global to mount.
-
-Scope not synced: legacy purple colors and old ad-hoc spacing are intentionally replaced, and native app components are not extracted or simulated as a component library. Original image files remain in website source. The skill-specific `design_system_check` and asset import tools are unavailable; local schema, token parity, contrast and website-browser checks are recorded separately and must not be described as official editor validation.
+The website build reads `tokens.json` to emit fingerprinted CSS variables. It defines 16 semantic colors, eight text styles, an eight-step spacing scale, five radii, three shadows and motion primitives. The cover is a portable preview of those foundations. The site uses native HTML with one local interaction script. Local design and browser checks are scoped to the website implementation.

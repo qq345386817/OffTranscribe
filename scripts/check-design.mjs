@@ -9,7 +9,7 @@ assert.equal(index.v,3); assert.equal(index.layout,'files'); assert.ok(index.cre
 assert.ok((await read('design-system/README.md')).includes('## Visual foundations'));
 assert.ok((await read('design-system/components/Cover/preview.html')).startsWith('<!-- @dsCard height=320 -->'));
 const names = new Set();
-for (const family of ['color','spacing','radius','shadow']) for (const token of tokens[family].tokens) {
+for (const family of ['color','spacing','radius','shadow','motion']) for (const token of tokens[family].tokens) {
   assert.match(token.name,/^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/); assert.ok(token.usage);
   assert.ok(!names.has(token.name),`Duplicate token ${token.name}`); names.add(token.name);
   assert.equal(typeof token.value,'string'); assert.ok(!/[;<>]/.test(token.value));
@@ -24,20 +24,37 @@ const luminance = hex => {
   const values = [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
   return values[0]*.2126+values[1]*.7152+values[2]*.0722;
 };
-const pairings = [['ink','canvas'],['ink','paper'],['ink','mint'],['muted','canvas'],['muted','paper'],['muted','mint'],['brand','canvas'],['brand','paper'],['brand','mint'],['paper','brand'],['paper','deep'],['on-deep','deep'],['signal','canvas']];
+const lightSurfaces = ['canvas', 'paper', 'mint', 'surface-subtle'];
+const pairings = [
+  ...['ink', 'muted', 'brand'].flatMap(foreground => lightSurfaces.map(background => [foreground, background])),
+  ...['record', 'signal'].flatMap(foreground => ['paper', 'canvas', 'surface-subtle'].map(background => [foreground, background])),
+  ['paper', 'brand'], ['paper', 'brand-hover'], ['brand-hover', 'mint'], ['brand-hover', 'surface-subtle'],
+  ...['paper', 'on-deep', 'brand-bright'].flatMap(foreground => ['deep', 'deep-card'].map(background => [foreground, background]))
+];
 const contrast = pairings.map(([foreground,background]) => {
   const light=[luminance(colors[foreground]),luminance(colors[background])].sort((a,b)=>a-b);
   const ratio=(light[1]+.05)/(light[0]+.05);assert.ok(ratio>=4.5,`${foreground}/${background}: ${ratio}`);
   return {foreground,background,ratio:Number(ratio.toFixed(2))};
 });
 const css = await read('public/assets/style.css');
+const mix = css.match(/--privacy-highlight: color-mix\(in srgb, var\(--brand-bright\) (\d+)%, var\(--paper\)\)/);
+assert.ok(mix, 'Privacy highlight uses the semantic brand and paper colors');
+const brandWeight = Number(mix[1]) / 100;
+const mixedHighlight = '#' + [1,3,5].map(i => {
+  const foreground = parseInt(colors['brand-bright'].slice(i,i+2),16);
+  const paper = parseInt(colors.paper.slice(i,i+2),16);
+  return Math.round(foreground * brandWeight + paper * (1 - brandWeight)).toString(16).padStart(2,'0');
+}).join('');
+const privacyContrast = (luminance(mixedHighlight) + .05) / (luminance(colors.deep) + .05);
+assert.ok(privacyContrast >= 8.5, `Privacy highlight on deep: ${privacyContrast}`);
+contrast.push({foreground:'privacy-highlight',background:'deep',ratio:Number(privacyContrast.toFixed(2))});
 assert.ok(!/#[a-f0-9]{3,8}\b/i.test(css),'Palette values belong in tokens.json');
 assert.ok(css.includes('prefers-reduced-motion')); assert.ok(css.includes(':focus-visible'));
 assert.ok(css.includes('inset-inline-end')); assert.ok(css.includes('[dir=rtl]'));
 const used = [...css.matchAll(/var\(--([\w-]+)\)/g)].map(m=>m[1]);
 const typeNames = Object.keys(tokens.type.families).map(x=>`font-${x}`);
 for(const group of tokens.type.groups) for(const style of group.styles) for(const part of ['size','leading','weight','tracking']) typeNames.push(`${part}-${style.name}`);
-for(const name of used) assert.ok(name==='height'||names.has(name)||typeNames.includes(name),`Missing token ${name}`);
+for(const name of used) assert.ok(['bar','delay','duo-p','phone-width','phone-height','media-height','privacy-highlight'].includes(name)||names.has(name)||typeNames.includes(name),`Missing token ${name}`);
 let boards=0;
 if(await exists('website-design/canvas.json')){
   const canvas=JSON.parse(await read('website-design/canvas.json'));

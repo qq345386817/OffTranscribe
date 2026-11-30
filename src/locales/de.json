@@ -1,55 +1,18 @@
 {
   "nav": [
     "So funktioniert’s",
+    "Geräte",
     "Support",
     "Datenschutz"
   ],
   "skip": "Zum Inhalt",
   "title": "Saidfolio — Sprachnotizen, Fotos und lokale Transkription",
-  "description": "Aufnahmen auf dem Gerät in Text umwandeln, nachhören, bearbeiten und exportieren. Apple-Erkennung als Standard, Whisper optional. Die erste Version ist kostenlos.",
-  "headline": "Erst aussprechen.<br>Später ordnen.",
+  "headline": "Den Moment aufnehmen.<br>Die Worte wiederfinden.",
   "intro": "Originalaufnahme, Transkript, Fotos und Ergänzungen bleiben in einem Eintrag. Auf iPhone, iPad und Mac aufnehmen, nachhören und ordnen.",
   "cta": "So funktioniert’s",
   "availability": "App-Store-Veröffentlichung in Vorbereitung · Erste Version kostenlos",
-  "sample": [
-    "Beispieltranskript",
-    "Gute Ideen beginnen mit einem Gespräch.",
-    "Veranschaulichung, kein App-Screenshot"
-  ],
-  "steps": [
-    [
-      "Aufnehmen oder importieren",
-      "Audio auf dem Gerät aufnehmen oder vorhandene Dateien importieren."
-    ],
-    [
-      "Lokal transkribieren",
-      "Sprache mit der Erkennung auf dem Gerät in Text umwandeln."
-    ],
-    [
-      "Nachhören und bearbeiten",
-      "Audio und Text vergleichen, korrigieren und exportieren."
-    ]
-  ],
   "privacyHeading": "Datenschutz von Anfang an.",
   "privacyIntro": "Standardmäßig lokal gespeichert. Spracherkennung und Notizerstellung laufen auf dem Gerät; iCloud-Kopien bleiben aus, bis Sie sie aktivieren.",
-  "facts": [
-    [
-      "Standardmäßig auf dem Gerät",
-      "Apples Erkennung übermittelt deine Aufnahmen nicht automatisch an uns."
-    ],
-    [
-      "Whisper nach Wunsch",
-      "Large V3 etwa 3,10 GB, Turbo 1,62 GB. Turbo ist experimentell; die Installation benötigt zusätzlichen Platz."
-    ],
-    [
-      "Sprachressourcen",
-      "Gerät und Sprache müssen unterstützt werden. Apple kann Sprachdaten herunterladen."
-    ],
-    [
-      "Du bestimmst die Freigabe",
-      "Keine App-Analyse, Werbung, Konten oder automatische Cloud-Transkription."
-    ]
-  ],
   "supportTitle": "Hilfe, wenn du sie brauchst.",
   "supportDescription": "Hilfe zu Saidfolio: Sprachaufnahmen, Fotos, Transkripte, manuelle Notizen, Export und optionale iCloud-Synchronisierung.",
   "supportLead": "Lies die Antworten unten oder schreibe an cameoshell09@gmail.com.",
@@ -58,57 +21,57 @@
   "faqs": [
     [
       "Ist die App verfügbar und kostenlos?",
-      "Die erste App-Store-Prüfung wird vorbereitet; die App ist noch nicht öffentlich verfügbar. Version 1 ist kostenlos, ohne Abos, In-App-Käufe oder Testminutenlimit. Das ist keine Zusage für alle zukünftigen Versionen."
+      "Saidfolio bereitet die öffentliche Veröffentlichung im App Store vor. Die erste Version ist kostenlos, ohne Abonnement, In-App-Käufe oder Testminutenlimit."
     ],
     [
       "Welche Geräte und Sprachen?",
       "Ab iOS/iPadOS 26 oder macOS 26. Die Systemerkennung hängt auch von Hardware und Sprache ab. Fehlende Unterstützung wird erklärt; kein stiller Cloud-Wechsel. Die Oberfläche folgt der Systemsprache, die Audiosprache wählst du separat."
     ],
     [
-      "Muss ich Whisper herunterladen?",
-      "Nein. Apples lokale Erkennung ist der Standard. Die erste Einladung lässt sich überspringen; später unter Einstellungen → Modellverwaltung herunterladen. Apples Sprachressourcen können dennoch nötig sein."
+      "Wie funktioniert die Spracherkennung?",
+      "Standardmäßig wird Apples lokale Spracherkennung genutzt. Unterstützte Geräte und Sprachressourcen sind erforderlich; diese müssen gegebenenfalls zuerst geladen werden. Keine automatische Cloud-Transkription und kein stiller Wechsel der Engine."
     ],
     [
-      "Wie groß sind die Modelle?",
-      "Die FP16-Originaldateien sind etwa 3,10 GB (Large V3) und 1,62 GB (Turbo) groß. Komprimierte Downloads können abweichen. Modelle werden einzeln geladen; zusätzlicher Platz für Zwischenspeicherung und Installation ist nötig. Größer bedeutet nicht in jeder Situation genauer."
+      "Welche Exportformate gibt es?",
+      "Exportiere das Originaltranskript und deine Korrekturfassung getrennt als TXT oder bei gültigen Zeitangaben als SRT-Untertitel. Teile Notizen als Markdown oder erstelle einen PDF-Bericht mit Fotos und Text."
     ],
     [
-      "Wie lösche oder lade ich erneut?",
-      "Zuerst Aufnahme, Transkription oder Installation anhalten. Die Modellverwaltung bietet Download, Abbruch, Löschen und erneutes Laden von Whisper. Audio und Texte bleiben erhalten. Unterbrochene Aufgaben benötigen dieselbe Modellversion. Apple-Ressourcen lassen sich hier nicht löschen."
+      "Wie bereite ich Sprachressourcen vor?",
+      "Ist das Limit für reservierte Erkennungssprachen erreicht, kannst du eine Sprache zum Ersetzen auswählen oder die Aufnahme für später behalten."
     ],
     [
       "Wie nehme ich auf und exportiere?",
-      "Aufnehmen oder importieren, Sprache und Engine wählen und die App geöffnet lassen. Im Ergebnis nachhören, springen, eine separate Bearbeitung speichern und TXT, Markdown oder SRT exportieren. Namen, Zahlen und Untertitelzeiten vor dem Teilen prüfen."
+      "Starte die Aufnahme direkt auf der Startseite. Das Originalaudio wird vor der Transkription gespeichert. Importiere Audio, ergänze Fotos und Text oder füge demselben Eintrag weitere Aufnahmen hinzu. Die Suche berücksichtigt das ursprüngliche Transkript und deine Korrekturen. Treffer mit Zeitangabe zeigen die Aufnahme und den Einstiegspunkt. Höre den Abschnitt beim Korrigieren einer Kopie erneut an und trage Sprecher von Hand ein. Ältere Fassungen ohne Abschnittszeiten führen zum gesamten Eintrag. Exportiere das Originaltranskript und deine Korrekturfassung getrennt als TXT oder bei gültigen Zeitangaben als SRT-Untertitel. Teile Notizen als Markdown oder erstelle einen PDF-Bericht mit Fotos und Text."
     ],
     [
       "Was passiert beim Schließen oder Sperren?",
-      "Zum Transkribieren die App im Vordergrund lassen. Audio und abgeschlossene Abschnitte unterstützen die Wiederaufnahme; Abschluss nach Beenden oder Sperren ist nicht garantiert. iPhone-/iPad-Aufnahmen stoppen beim Verlassen des Vordergrunds sicher. Mac-Fensterwechsel kann die Arbeit fortsetzen lassen; Ruhezustand kann sie pausieren."
+      "Auf iPhone und iPad kann eine gestartete Aufnahme bei gesperrtem Bildschirm oder im Hintergrund weiterlaufen. Anrufe, Audiogerätewechsel oder Systemunterbrechungen können sie stoppen; prüfen Sie das gespeicherte Audio. Zum Transkribieren die App geöffnet halten. Gespeicherte Abschnitte lassen sich nach Unterbrechungen fortsetzen. Auf dem Mac ist ein Fensterwechsel möglich, Ruhezustand kann die Aufgabe pausieren."
     ],
     [
-      "Text schon während des Sprechens?",
-      "Experimenteller Live-Text nutzt gespeicherte Audioabschnitte und kann verzögert sein. Er ist vom Endtext getrennt und keine Zusage für sofortige Streaming-Erkennung. Wichtige Inhalte abschließend transkribieren und prüfen."
+      "Ändern Korrekturen das Originaltranskript?",
+      "Nein. Änderungen an Namen, Zahlen oder Sprecherangaben werden in einer separaten Korrekturkopie gespeichert; das Originaltranskript bleibt unverändert."
     ],
     [
       "Was tun bei Fehlern?",
-      "Sprache, Download-Netz und freien Platz prüfen. Engine vorbereiten und im Vordergrund erneut versuchen. Turbo hat weiterhin offene Validierungspunkte. Eine andere Engine ausdrücklich für eine neue Aufgabe wählen; kein automatischer Wechsel."
+      "Prüfe Sprache, Speicherplatz und den Status der Apple-Sprachressourcen. Falls ein Download nötig ist, prüfe die Verbindung. Öffne Saidfolio erneut und setze die gespeicherte Aufgabe im Vordergrund fort."
     ],
     [
       "Wo sind meine Daten?",
-      "Im lokalen App-Container, ohne Entwicklerkonto oder automatische Gerätesynchronisation. Der Entwickler kann deine Aufnahmen nicht abrufen. Systembackups und exportierte Kopien separat verwalten und wichtige Inhalte vor dem Löschen sichern."
+      "Der Entwickler kann auf lokal gespeicherten Ton und Transkripte weder zugreifen noch sie wiederherstellen."
     ]
   ],
   "policyTitle": "Datenschutz, verständlich erklärt.",
-  "policyDescription": "So behandelt Saidfolio Aufnahmen, Fotos, Transkripte, lokale Notizen, optionale iCloud-Kopien, Modelldownloads und Supportanfragen.",
-  "policyLead": "Saidfolio: Voice Notes wird von LuoPK entwickelt. Transkription und Notizerstellung laufen auf dem Gerät. Einträge werden standardmäßig lokal gespeichert; Kopien über das eigene iCloud-Konto lassen sich ausdrücklich aktivieren. Diese Richtlinie umfasst auch Modelle, Website und Support.",
-  "effective": "Aktualisiert: 7. November 2026",
+  "policyDescription": "Datenschutz bei Aufnahmen, Fotos, Transkripten, lokalen Notizen, optionalen iCloud-Kopien, Sprachressourcen und Support.",
+  "policyLead": "Saidfolio wird von LuoPK entwickelt. Erkennung und unterstützte Notizgenerierung finden auf dem Gerät statt. Einträge bleiben standardmäßig lokal. Kopien über dein iCloud-Konto kannst du selbst einschalten. Diese Richtlinie umfasst auch Sprachressourcen, Website und Support.",
+  "effective": "Zuletzt aktualisiert: 29. November 2026",
   "policy": [
     [
       "Audio und Texte",
       "Aufnahmen, Originaltext, Bearbeitungen und Prüfpunkte bleiben lokal. Keine automatische Übertragung an Entwickler oder Transkriptionsserver, keine Konten oder automatische Cloud-Synchronisation."
     ],
     [
-      "Erkennung und Downloads",
-      "SpeechAnalyzer / SpeechTranscriber erkennt auf dem Gerät. Apple kann Sprachressourcen laden und aktualisieren. Optionale Whisper-Modelle kommen über Apple-hosted Background Assets und laufen lokal. Ressourcendownload ist kein Audio-Upload; kein stiller Cloud-Ersatz."
+      "Spracherkennung und Sprachressourcen",
+      "Saidfolio nutzt Apples SpeechAnalyzer und SpeechTranscriber direkt auf dem Gerät. Apple kann Sprachressourcen über seine Netzwerkdienste laden oder aktualisieren. Dabei werden keine Aufnahmen oder Transkripte übertragen. Fehlt die Unterstützung für Gerät oder Sprache, bleibt der gespeicherte Ton erhalten und die App wechselt nicht zur Cloud-Erkennung."
     ],
     [
       "Berechtigungen",
@@ -120,7 +83,7 @@
     ],
     [
       "Export, Backup und Löschung",
-      "Exportziele wählst du selbst; deren Regeln gelten. Systembackups können App-Daten enthalten. Modelllöschung entfernt keine gespeicherten Inhalte. Kopien separat verwalten. Der Entwickler kann lokale Daten nicht fernabfragen, wiederherstellen oder löschen."
+      "Exporte werden an das in der Teilen- oder Dateiansicht gewählte Ziel gesendet. Dort gilt dessen Datenschutzrichtlinie. Systembackups können je nach Einstellung App-Daten enthalten. Aufnahmen und Notizen kannst du in Saidfolio löschen. Verwalte exportierte Kopien und Sicherungen separat. Der Entwickler kann deine lokalen Inhalte nicht aus der Ferne einsehen, wiederherstellen oder löschen."
     ],
     [
       "Käufe",
@@ -128,7 +91,7 @@
     ],
     [
       "Website",
-      "Statische Seite auf Cloudflare Pages, ohne hinzugefügte Werbe-/Analyseskripte, Cookies, Formulare oder Browserspeicherung. Hosting und Sicherheit können IP, URL und Header zur Bereitstellung und Absicherung verarbeiten. GSC verwaltet Suchsichtbarkeit ohne Tracking-Skript. Cloudflares Richtlinie gilt für dessen Verarbeitung."
+      "Statische Seite auf Cloudflare Pages, ohne hinzugefügte Werbe-/Analyseskripte, Cookies, Formulare oder Browserspeicherung. Hosting und Sicherheit können IP, URL und Header zur Bereitstellung und Absicherung verarbeiten. GSC verwaltet Suchsichtbarkeit ohne Tracking-Skript. Cloudflares Richtlinie gilt für dessen Verarbeitung. Das lokale Interaktionsskript verändert nur die Darstellung. Es sendet keine Netzwerkanfragen, verfolgt keine Nutzung und speichert nichts im Browser."
     ],
     [
       "Support und externe Dienste",
@@ -152,5 +115,149 @@
   "notesHeading": "Manuelle und gerätebasierte Notizen",
   "cloudPolicy": "Aktivieren Sie die Synchronisierung in den Einstellungen jedes Geräts mit demselben iCloud-Konto und iCloud Drive. Gespeicherte Audiodaten, Fotos, Transkripte, Entwürfe, Notizen und Ordnung verwenden Ihren iCloud-Speicher. iCloud steuert Übertragungen; ein fester Abschlusszeitpunkt oder Hintergrundabschluss ist nicht garantiert. Ein Kontowechsel stoppt die Synchronisierung bis zur erneuten Aktivierung. Beim Ausschalten bleiben lokale und vorhandene Cloud-Kopien erhalten. Lösch- und Wiederherstellungsmarkierungen werden synchronisiert; lokales Audio-Bereinigen betrifft nur dieses Gerät. Cloud-Versionen bleiben derzeit erhalten und lassen sich in der App nicht vollständig leeren. Speicher und Backups verwalten Sie separat bei Apple. Der Entwickler erhält keine Einträge auf einem eigenen Server; iCloud-Schutz richtet sich nach Apple und Ihren Kontoeinstellungen.",
   "photoPermission": "Auf iPhone und iPad wird Kamerazugriff nur beim gewählten Fotografieren angefragt. Der System-Fotowähler liefert die Fotos, die Sie einem Eintrag hinzufügen.",
-  "backgroundAnswer": "Auf iPhone und iPad kann eine gestartete Aufnahme bei gesperrtem Bildschirm oder im Hintergrund weiterlaufen. Anrufe, Audiogerätewechsel oder Systemunterbrechungen können sie stoppen; prüfen Sie das gespeicherte Audio. Zum Transkribieren die App geöffnet halten. Gespeicherte Abschnitte lassen sich nach Unterbrechungen fortsetzen. Auf dem Mac ist ein Fensterwechsel möglich, Ruhezustand kann die Aufgabe pausieren."
+  "backgroundAnswer": "Auf iPhone und iPad kann eine gestartete Aufnahme bei gesperrtem Bildschirm oder im Hintergrund weiterlaufen. Anrufe, Audiogerätewechsel oder Systemunterbrechungen können sie stoppen; prüfen Sie das gespeicherte Audio. Zum Transkribieren die App geöffnet halten. Gespeicherte Abschnitte lassen sich nach Unterbrechungen fortsetzen. Auf dem Mac ist ein Fensterwechsel möglich, Ruhezustand kann die Aufgabe pausieren.",
+  "backToTop": "Zurück nach oben",
+  "demo": {
+    "cta": "Zitat-Suche ausprobieren",
+    "eyebrow": "Vom Zitat zum Ton",
+    "heading": "Ein Satz führt zurück.",
+    "intro": "Wähle eine Wendung und sieh, aus welcher Aufnahme und von welcher Stelle sie stammt. Vergleiche anschließend Original und Korrektur.",
+    "notice": "Interaktive Vorschau · Beispieltext und Wiedergabe",
+    "onDevice": "Auf dem Gerät",
+    "recording": "Aufnahme läuft",
+    "saved": "Originalton gespeichert",
+    "photos": "Fotos",
+    "append": "Aufnahme anhängen",
+    "search": "Nach Wortlaut suchen",
+    "recordingLabel": "Aufnahme",
+    "original": "Originaltranskript",
+    "correction": "Korrigierte Kopie",
+    "retained": "Das Originaltranskript bleibt erhalten.",
+    "play": "Beispielausschnitt abspielen",
+    "pause": "Beispielausschnitt pausieren",
+    "speaker": "Sprechende Person",
+    "examples": [
+      {
+        "phrase": "blaues Notizbuch",
+        "original": "Mira legte um vier Uhr ein blaues Notizbuch auf die Bank.",
+        "corrected": "Mina legte um vier Uhr ein blaues Notizbuch auf die Bank.",
+        "speaker": "Mina"
+      },
+      {
+        "phrase": "Abgabe am Freitag",
+        "original": "Die Abgabe am Freitag gilt für den Entwurf mit zwölf Seiten.",
+        "corrected": "Die Abgabe am Freitag gilt für den Entwurf mit zehn Seiten.",
+        "speaker": "Kai"
+      },
+      {
+        "phrase": "östlichen Eingang",
+        "original": "Nora machte zwei Fotos am östlichen Eingang.",
+        "corrected": "Nora machte drei Fotos am östlichen Eingang.",
+        "speaker": "Nora"
+      }
+    ]
+  },
+  "useCases": {
+    "heading": "Was du später noch einmal hören willst",
+    "intro": "Gespräche, Details vor Ort und Gedanken, die du festhalten möchtest.",
+    "items": [
+      "Interviews",
+      "Besprechungen",
+      "Vor-Ort-Termine",
+      "Vorlesungen",
+      "Sprachmemos",
+      "Importiertes Audio"
+    ]
+  },
+  "thesis": {
+    "line": "Bewahre Stimme und Moment.",
+    "accent": "Ordne alles in deinem Tempo.",
+    "detail": "Originalton, Fotos, Transkript, Korrekturen und Notizen bleiben in einem Eintrag."
+  },
+  "workflowLead": "Von der ersten Aufnahme bis zur fertigen Notiz kannst du jedes Detail am Original prüfen.",
+  "devices": {
+    "heading": "Saidfolio auf iPhone, iPad und Mac",
+    "intro": "Drei Bildschirmgrößen, derselbe Ablauf mit Sprache als Ausgangspunkt.",
+    "englishCaptures": "App-Aufnahmen auf Englisch.",
+    "platforms": {
+      "iphone": {
+        "heading": "Direkt vor Ort aufnehmen",
+        "alt": "Aufnahme und Zitatsuche in Saidfolio auf dem iPhone.",
+        "points": [
+          "Starte mit dem Mikrofon und ergänze Fotos oder Text.",
+          "Eine laufende Aufnahme kann bei gesperrtem Bildschirm weiterlaufen.",
+          "Finde eine Stelle über ihren Wortlaut wieder."
+        ]
+      },
+      "ipad": {
+        "heading": "Mehr Platz für Details",
+        "alt": "Ein Eintrag mit Transkript in Saidfolio auf dem iPad.",
+        "points": [
+          "Lies lange Transkripte auf dem größeren Bildschirm.",
+          "Höre das Original beim Korrigieren an.",
+          "Behalte Fotos und Notizen im selben Eintrag."
+        ]
+      },
+      "mac": {
+        "heading": "Lange Aufnahmen bearbeiten",
+        "alt": "Tonpassage und Transkript in Saidfolio auf dem Mac.",
+        "points": [
+          "Finde und höre einen bestimmten Abschnitt.",
+          "Beim Fensterwechsel kann die Transkription weiterlaufen. Der Ruhezustand kann sie pausieren.",
+          "Sichere eine Korrektur und exportiere sie in einen Ordner deiner Wahl."
+        ]
+      }
+    }
+  },
+  "deepDives": [
+    {
+      "title": "Ein Eintrag für den ganzen Zusammenhang.",
+      "detail": "Beginne mit Ton und ergänze später Fotos, Text oder weitere Aufnahmen.",
+      "tags": [
+        "Originalton",
+        "Fotos und Ergänzungen"
+      ]
+    },
+    {
+      "title": "Anhören und eine Kopie korrigieren.",
+      "detail": "Finde die Stelle im Text und höre die Originalaufnahme. Korrigiere Namen, Zahlen oder Sprecherangaben in einer separaten Kopie.",
+      "tags": [
+        "Zeitmarken",
+        "Separate Kopie"
+      ]
+    },
+    {
+      "title": "Notizen zum Nachprüfen.",
+      "detail": "Schreibe Zusammenfassungen, Aufgaben und Protokolle auf jedem unterstützten Gerät. Mit kompatibler Apple Intelligence, bereitem Modell und passender Sprache lässt sich ein editierbarer Entwurf lokal erstellen.",
+      "tags": [
+        "Manuelle Notizen",
+        "Lokale Entwürfe"
+      ]
+    },
+    {
+      "title": "Nimm deine Arbeit mit.",
+      "detail": "Exportiere Originaltranskript und Korrekturfassung getrennt als TXT oder bei gültigen Zeitangaben als SRT-Untertitel. Teile Notizen als Markdown oder erstelle einen PDF-Bericht mit Fotos und Text.",
+      "tags": [
+        "Offene Formate",
+        "Fotoberichte"
+      ]
+    }
+  ],
+  "miniatures": {
+    "note": "Notizen",
+    "summary": "Zusammenfassung",
+    "actions": "Aufgaben",
+    "action1": "Zitat anhören",
+    "action2": "Fotonotizen prüfen",
+    "sampleRecord": "Vor-Ort-Termin",
+    "appended": "Ergänzt"
+  },
+  "closing": {
+    "heading": "Beginne mit einer Sprachnotiz.",
+    "contact": "Kontakt und Hilfe"
+  },
+  "freePrivacy": [
+    "Kostenloser Start ohne Analyse und Konto",
+    "Die erste Version hat kein Abo, keine In-App-Käufe und kein Testminutenlimit. Saidfolio verzichtet auf Werbung, Tracking, App-Analysen und Entwicklerkonten."
+  ]
 }

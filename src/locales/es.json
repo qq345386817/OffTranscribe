@@ -1,55 +1,18 @@
 {
   "nav": [
     "Cómo funciona",
+    "Dispositivos",
     "Soporte",
     "Privacidad"
   ],
   "skip": "Ir al contenido",
   "title": "Saidfolio — Notas de voz, fotos y transcripción local",
-  "description": "Convierte grabaciones en texto en tu dispositivo. Escucha, edita y exporta con reconocimiento de Apple por defecto y Whisper opcional. Primera versión gratuita.",
-  "headline": "Primero, grábalo.<br>Después, organízalo.",
+  "headline": "Graba el momento.<br>Encuentra las palabras.",
   "intro": "Conserva el audio original, la transcripción, las fotos y los añadidos en un mismo registro. Graba, escucha y organiza en iPhone, iPad y Mac.",
   "cta": "Ver cómo funciona",
   "availability": "Preparando el lanzamiento en App Store · Primera versión gratuita",
-  "sample": [
-    "Transcripción de ejemplo",
-    "Las buenas ideas empiezan con una conversación.",
-    "Ilustración, no es una captura de la app"
-  ],
-  "steps": [
-    [
-      "Graba o importa",
-      "Graba en tu dispositivo o importa archivos de audio existentes."
-    ],
-    [
-      "Transcribe localmente",
-      "Convierte voz a texto con reconocimiento en el dispositivo."
-    ],
-    [
-      "Escucha, edita y exporta",
-      "Compara el audio con el texto, corrige y exporta."
-    ]
-  ],
   "privacyHeading": "Privacidad desde el diseño.",
   "privacyIntro": "Almacenamiento local por defecto. El reconocimiento y las notas se generan en el dispositivo; las copias de iCloud son opcionales y debes activarlas.",
-  "facts": [
-    [
-      "Local por defecto",
-      "El reconocimiento de Apple no nos envía tus grabaciones automáticamente."
-    ],
-    [
-      "Whisper opcional",
-      "Large V3 ocupa unos 3,10 GB y Turbo 1,62 GB. Turbo es experimental y la instalación necesita espacio adicional."
-    ],
-    [
-      "Recursos de idioma",
-      "Se requieren dispositivo e idioma compatibles. Apple puede descargar recursos."
-    ],
-    [
-      "Tú decides qué compartir",
-      "Sin cuentas, anuncios, analítica de la app ni conversión automática en la nube."
-    ]
-  ],
   "supportTitle": "Ayuda cuando la necesitas.",
   "supportDescription": "Ayuda de Saidfolio sobre notas de voz, fotos, transcripciones, notas manuales, exportación y sincronización opcional con iCloud.",
   "supportLead": "Consulta las respuestas o escribe a cameoshell09@gmail.com.",
@@ -58,57 +21,57 @@
   "faqs": [
     [
       "¿Está disponible? ¿Es gratis?",
-      "La primera versión se prepara para revisión en App Store y aún no es pública. Será gratuita, sin suscripciones, compras integradas ni límite de minutos de prueba. No es una promesa de gratuidad de todas las versiones futuras."
+      "Saidfolio prepara su lanzamiento público en App Store. La primera versión será gratis, sin suscripción, compras integradas ni límite de minutos de prueba."
     ],
     [
       "¿Qué dispositivos e idiomas admite?",
       "Requiere iOS/iPadOS 26 o macOS 26 o posterior. El reconocimiento del sistema depende del hardware y del idioma. Si no es compatible, se explica; no se cambia a la nube en silencio. La interfaz sigue el idioma del sistema y el del audio se elige aparte."
     ],
     [
-      "¿Es obligatorio descargar Whisper?",
-      "No. Apple local es la opción inicial. Puedes omitir la invitación y descargar después en Ajustes → Gestión de modelos. Apple podría necesitar preparar recursos de idioma propios."
+      "¿Cómo funciona el reconocimiento de voz?",
+      "Saidfolio utiliza el reconocimiento de voz de Apple en el dispositivo. Requiere hardware e idiomas compatibles y puede necesitar descargar recursos antes del uso. No hay transcripción automática en la nube ni cambios silenciosos de motor."
     ],
     [
-      "¿Cuánto ocupan los modelos?",
-      "Los originales FP16 ocupan unos 3,10 GB para Large V3 y 1,62 GB para Turbo. El tamaño comprimido puede variar. Se descargan por separado y necesitan espacio adicional temporal y de instalación. Más grande no siempre significa más preciso."
+      "¿En qué formatos puedo exportar?",
+      "Exporta por separado la transcripción original y la copia corregida en TXT, o como subtítulos SRT si los tiempos son válidos. Comparte notas en Markdown o crea un informe PDF con fotos y texto."
     ],
     [
-      "¿Cómo elimino o vuelvo a descargar?",
-      "Detén primero la grabación, transcripción o instalación. La gestión de modelos permite descargar, cancelar, eliminar y reinstalar Whisper sin borrar grabaciones ni textos. Para reanudar se necesita la misma versión. Los recursos de Apple no se borran aquí."
+      "¿Cómo preparo los recursos de idioma?",
+      "Si el dispositivo alcanza el límite de idiomas reservados para reconocimiento, elige cuál sustituir o guarda la grabación para transcribirla más tarde."
     ],
     [
       "¿Cómo grabo y exporto?",
-      "Graba o importa, elige idioma y motor y mantén la app abierta. En el resultado puedes escuchar, desplazarte, guardar una edición separada y exportar TXT, Markdown o SRT. Revisa nombres, cifras y tiempos de subtítulos antes de compartir."
+      "Empieza a grabar desde el inicio. El audio original se guarda antes de transcribir. Importa audio, añade fotos o texto y agrega otra grabación al mismo registro. Busca tanto en la transcripción original como en tus correcciones. Cada resultado con marca de tiempo indica la grabación y el punto de inicio. Escucha el fragmento mientras corriges una copia y asignas los nombres de los hablantes. Los textos antiguos sin tiempos por segmento se abren en la ficha completa. Exporta por separado la transcripción original y la copia corregida en TXT, o como subtítulos SRT si los tiempos son válidos. Comparte notas en Markdown o crea un informe PDF con fotos y texto."
     ],
     [
       "¿Qué ocurre al cerrar o bloquear?",
-      "Mantén la app en primer plano. Audio y partes terminadas permiten recuperar, pero no se garantiza finalizar tras cerrar o bloquear. En iPhone/iPad la grabación se detiene al salir del primer plano. En Mac puede seguir al cambiar de ventana y pausarse al entrar en reposo."
+      "En iPhone y iPad una grabación iniciada puede continuar con la pantalla bloqueada o en segundo plano. Una llamada, cambio de dispositivo de audio o interrupción del sistema puede detenerla: revisa el audio guardado. Mantén la app abierta al transcribir; los segmentos guardados se pueden reanudar. En Mac puedes cambiar de ventana, aunque el reposo puede pausar la tarea."
     ],
     [
-      "¿Puede transcribir mientras hablo?",
-      "El texto en directo experimental usa fragmentos guardados y puede retrasarse. Se mantiene aparte del texto final; no garantiza reconocimiento instantáneo en streaming. Finaliza y revisa las grabaciones importantes."
+      "¿Las correcciones cambian la transcripción original?",
+      "No. Los cambios en nombres, números o etiquetas de hablantes se guardan en una copia independiente; la transcripción original permanece intacta."
     ],
     [
       "¿Y si falla?",
-      "Comprueba idioma, red para descargas y almacenamiento. Prepara el motor y reintenta en primer plano. Turbo conserva limitaciones de validación. Para otro motor, selecciónalo expresamente al crear una tarea nueva; no hay cambio automático."
+      "Comprueba el idioma del audio, el espacio disponible y los recursos de Apple. Si falta descargarlos, revisa la conexión. Vuelve a abrir Saidfolio y reintenta la tarea guardada con la app en primer plano."
     ],
     [
       "¿Dónde se guardan los datos?",
-      "En el contenedor local de la app, sin cuenta de desarrollador ni sincronización automática. El desarrollador no puede recuperarlos. Gestiona aparte copias del sistema y exportaciones; haz una copia antes de borrar contenido importante."
+      "El desarrollador no puede acceder al audio y las transcripciones guardados en tu dispositivo ni recuperarlos."
     ]
   ],
   "policyTitle": "La privacidad, con claridad.",
-  "policyDescription": "Cómo Saidfolio trata grabaciones, fotos, transcripciones, notas locales, copias opcionales de iCloud, descargas y solicitudes de ayuda.",
-  "policyLead": "Saidfolio: Voice Notes está desarrollado por LuoPK. La transcripción y las notas se generan en el dispositivo. Los registros se guardan localmente por defecto; puedes activar copias mediante tu cuenta de iCloud. Esta política también explica los modelos, el sitio y la asistencia.",
-  "effective": "Actualizado: 7 de noviembre de 2026",
+  "policyDescription": "Tratamiento de grabaciones, fotos, transcripciones, notas locales, copias de iCloud opcionales, recursos de idioma y soporte.",
+  "policyLead": "Saidfolio es obra de LuoPK. El reconocimiento de voz y la generación de notas admitida se ejecutan en tu dispositivo. Los registros son locales por defecto. Puedes habilitar copias en tu cuenta de iCloud. Esta política también abarca los recursos de idioma, el sitio y el soporte.",
+  "effective": "Última actualización: 29 de noviembre de 2026",
   "policy": [
     [
       "Grabaciones y textos",
       "Audio, originales, ediciones y puntos de recuperación se guardan localmente. Sin envío automático al desarrollador o servidores de transcripción, cuentas ni sincronización automática en la nube."
     ],
     [
-      "Reconocimiento y descargas",
-      "SpeechAnalyzer / SpeechTranscriber funciona en el dispositivo. Apple puede descargar o actualizar idiomas. Whisper opcional se distribuye mediante Apple-hosted Background Assets y se ejecuta localmente. Descargar recursos no significa subir audio; no hay alternativa automática en la nube."
+      "Reconocimiento de voz y recursos de idioma",
+      "Saidfolio utiliza SpeechAnalyzer y SpeechTranscriber de Apple en el dispositivo. Apple puede descargar o actualizar recursos de idioma a través de sus servicios de red. Eso no transmite audio ni transcripciones. Si el dispositivo o el idioma no es compatible, Saidfolio conserva el audio guardado y no cambia al reconocimiento en la nube."
     ],
     [
       "Permisos",
@@ -120,7 +83,7 @@
     ],
     [
       "Exportar, respaldar y eliminar",
-      "El destino lo eliges tú y se rige por su política. Las copias del sistema pueden incluir datos de la app. Borrar un modelo no borra contenido guardado; gestiona aparte las copias. El desarrollador no puede acceder, restaurar ni eliminar remotamente datos locales."
+      "La exportación va al destino elegido en la interfaz del sistema y se rige por las prácticas de ese destino. Las copias de seguridad del sistema pueden incluir datos de la app según tus ajustes. Elimina grabaciones y notas desde Saidfolio y gestiona las copias exportadas y de respaldo por separado. El desarrollador no puede acceder, restaurar ni borrar tu contenido local de forma remota."
     ],
     [
       "Compras",
@@ -128,7 +91,7 @@
     ],
     [
       "Este sitio",
-      "Alojado en Cloudflare Pages, sin añadir anuncios, analítica, cookies, formularios ni almacenamiento del navegador. Los servicios de alojamiento y seguridad pueden procesar IP, URL y cabeceras para entregar y proteger el sitio. GSC gestiona la búsqueda sin añadir seguimiento. Cloudflare aplica su política."
+      "Alojado en Cloudflare Pages, sin añadir anuncios, analítica, cookies, formularios ni almacenamiento del navegador. Los servicios de alojamiento y seguridad pueden procesar IP, URL y cabeceras para entregar y proteger el sitio. GSC gestiona la búsqueda sin añadir seguimiento. Cloudflare aplica su política. El script de interacción local solo cambia la presentación. No envía solicitudes de red, no rastrea el uso ni escribe en el almacenamiento del navegador."
     ],
     [
       "Soporte y servicios externos",
@@ -152,5 +115,149 @@
   "notesHeading": "Notas manuales y en el dispositivo",
   "cloudPolicy": "Activa la sincronización en los ajustes de cada dispositivo con la misma cuenta de iCloud e iCloud Drive. El audio, fotos, transcripciones, borradores, notas y organización usan tu espacio de iCloud. iCloud gestiona las transferencias, sin garantizar un plazo ni su finalización en segundo plano. Cambiar de cuenta detiene la sincronización hasta volver a activarla. Desactivarla conserva las copias locales y las ya existentes en la nube. Las marcas de eliminación y restauración se sincronizan; limpiar el audio local solo afecta a ese dispositivo. Se conserva el historial de versiones en la nube y la app no permite vaciarlo. Gestiona espacio y copias de seguridad por separado en Apple. Ningún servidor del desarrollador recibe estos registros; la protección de iCloud depende de Apple y de tu cuenta.",
   "photoPermission": "En iPhone y iPad se solicita la cámara solo cuando eliges tomar una foto. El selector del sistema proporciona las fotos que seleccionas para adjuntar al registro.",
-  "backgroundAnswer": "En iPhone y iPad una grabación iniciada puede continuar con la pantalla bloqueada o en segundo plano. Una llamada, cambio de dispositivo de audio o interrupción del sistema puede detenerla: revisa el audio guardado. Mantén la app abierta al transcribir; los segmentos guardados se pueden reanudar. En Mac puedes cambiar de ventana, aunque el reposo puede pausar la tarea."
+  "backgroundAnswer": "En iPhone y iPad una grabación iniciada puede continuar con la pantalla bloqueada o en segundo plano. Una llamada, cambio de dispositivo de audio o interrupción del sistema puede detenerla: revisa el audio guardado. Mantén la app abierta al transcribir; los segmentos guardados se pueden reanudar. En Mac puedes cambiar de ventana, aunque el reposo puede pausar la tarea.",
+  "backToTop": "Volver arriba",
+  "demo": {
+    "cta": "Probar la búsqueda por frase",
+    "eyebrow": "De las palabras al audio",
+    "heading": "Una frase te lleva al momento.",
+    "intro": "Elige una frase para ver dónde se dijo. Luego compara la transcripción original y su copia corregida.",
+    "notice": "Demostración interactiva · Texto y reproducción de ejemplo",
+    "onDevice": "En el dispositivo",
+    "recording": "Grabando",
+    "saved": "Audio original guardado",
+    "photos": "Fotos",
+    "append": "Añadir otra grabación",
+    "search": "Buscar una frase",
+    "recordingLabel": "Grabación",
+    "original": "Transcripción original",
+    "correction": "Copia corregida",
+    "retained": "La transcripción original se conserva.",
+    "play": "Reproducir el fragmento de ejemplo",
+    "pause": "Pausar el fragmento de ejemplo",
+    "speaker": "Hablante",
+    "examples": [
+      {
+        "phrase": "cuaderno azul",
+        "original": "Mira dejó el cuaderno azul en el banco a las cuatro.",
+        "corrected": "Mina dejó el cuaderno azul en el banco a las cuatro.",
+        "speaker": "Mina"
+      },
+      {
+        "phrase": "plazo del viernes",
+        "original": "Confirmamos el plazo del viernes para el borrador de doce páginas.",
+        "corrected": "Confirmamos el plazo del viernes para el borrador de diez páginas.",
+        "speaker": "Kai"
+      },
+      {
+        "phrase": "entrada este",
+        "original": "Nora hizo dos fotos en la entrada este.",
+        "corrected": "Nora hizo tres fotos en la entrada este.",
+        "speaker": "Nora"
+      }
+    ]
+  },
+  "useCases": {
+    "heading": "Momentos que querrás volver a oír",
+    "intro": "Una conversación, un detalle del lugar o una idea que quieres guardar.",
+    "items": [
+      "Entrevistas",
+      "Reuniones",
+      "Visitas de campo",
+      "Clases y charlas",
+      "Notas de voz",
+      "Audio importado"
+    ]
+  },
+  "thesis": {
+    "line": "Conserva la voz y el momento.",
+    "accent": "Ordénalo a tu ritmo.",
+    "detail": "El audio original, las fotos, las transcripciones, las correcciones y las notas quedan en un solo registro."
+  },
+  "workflowLead": "Desde la primera grabación hasta las notas finales, vuelve al audio cuando necesites confirmar algo.",
+  "devices": {
+    "heading": "Saidfolio en iPhone, iPad y Mac",
+    "intro": "El mismo flujo de trabajo con voz en tres tamaños de pantalla.",
+    "englishCaptures": "Capturas de la app en inglés.",
+    "platforms": {
+      "iphone": {
+        "heading": "Graba en el momento",
+        "alt": "Vistas de grabación y búsqueda de frases de Saidfolio en iPhone.",
+        "points": [
+          "Empieza con el micrófono y luego añade fotos o texto.",
+          "Una grabación ya iniciada puede continuar al bloquear la pantalla.",
+          "Encuentra un fragmento por las palabras que recuerdas."
+        ]
+      },
+      "ipad": {
+        "heading": "Más espacio para los detalles",
+        "alt": "Registro y transcripción en Saidfolio para iPad.",
+        "points": [
+          "Revisa transcripciones largas en una pantalla más amplia.",
+          "Escucha el original mientras corriges la copia.",
+          "Mantén las fotos y notas en el mismo registro."
+        ]
+      },
+      "mac": {
+        "heading": "Trabaja con grabaciones largas",
+        "alt": "Fragmento de audio y transcripción de Saidfolio en Mac.",
+        "points": [
+          "Busca y escucha un pasaje determinado.",
+          "Al cambiar de ventana en el Mac, la transcripción puede continuar. El reposo puede pausarla.",
+          "Guarda la copia corregida y expórtala a la carpeta que elijas."
+        ]
+      }
+    }
+  },
+  "deepDives": [
+    {
+      "title": "Un registro con todo el contexto.",
+      "detail": "Empieza grabando audio y agrega fotos, texto o más grabaciones conforme las necesites.",
+      "tags": [
+        "Audio original",
+        "Fotos y añadidos"
+      ]
+    },
+    {
+      "title": "Escucha y corrige una copia.",
+      "detail": "Recupera la frase y escucha el audio original. Corrige nombres, números y etiquetas de hablantes en una copia independiente.",
+      "tags": [
+        "Marcas de tiempo",
+        "Copia independiente"
+      ]
+    },
+    {
+      "title": "Notas que puedes comprobar.",
+      "detail": "Escribe resúmenes, acciones y actas en cualquier dispositivo compatible. Con Apple Intelligence disponible, el modelo listo y un idioma admitido, puedes generar un borrador editable en el dispositivo.",
+      "tags": [
+        "Notas manuales",
+        "Borradores locales"
+      ]
+    },
+    {
+      "title": "Llévate tu trabajo.",
+      "detail": "Exporta por separado la transcripción original y la copia corregida en TXT, o como subtítulos SRT cuando los tiempos son válidos. Comparte notas en Markdown o crea un informe PDF con fotos y texto.",
+      "tags": [
+        "Formatos abiertos",
+        "Informes con fotos"
+      ]
+    }
+  ],
+  "miniatures": {
+    "note": "Notas",
+    "summary": "Resumen",
+    "actions": "Acciones",
+    "action1": "Comprobar la frase",
+    "action2": "Revisar notas de fotos",
+    "sampleRecord": "Visita de campo",
+    "appended": "Añadido"
+  },
+  "closing": {
+    "heading": "Empieza con una nota de voz.",
+    "contact": "Contacto y soporte"
+  },
+  "freePrivacy": [
+    "Primera versión gratis, sin analítica ni cuenta",
+    "La primera versión no tiene suscripciones, compras integradas ni límite de minutos. Saidfolio no incluye publicidad, rastreo, analítica de uso ni cuentas del desarrollador."
+  ]
 }
