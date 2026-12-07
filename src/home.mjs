@@ -117,7 +117,7 @@ function featureArt(c) {
 }
 
 export function renderHome(c, locale) {
-  const useIcons = ['people','people','pin','lecture','mic','download'];
+  const useIcons = ['wave','people','pin','lecture','mic','download'];
   const trustIcons = ['shield','globe','lock','check'];
   const illustrations = featureArt(c);
   const { useCases, thesis } = c;
