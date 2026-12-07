@@ -53,7 +53,7 @@
     ],
     [
       "Que faire en cas d’échec ?",
-      "Vérifiez la langue de l’audio, l’espace disponible et les ressources Apple. Contrôlez la connexion si un téléchargement est requis, puis rouvrez l’app pour reprendre la tâche enregistrée au premier plan."
+      "Vérifiez langue, réseau de téléchargement et espace libre. Préparez le moteur puis réessayez au premier plan. Turbo conserve des limites de validation. Pour changer de moteur, créez explicitement une nouvelle tâche ; aucun changement automatique."
     ],
     [
       "Où sont mes données ?",
@@ -70,8 +70,8 @@
       "Audio, texte d’origine, corrections et points de reprise sont stockés localement. Aucun envoi automatique au développeur ou à un serveur de transcription, aucun compte ni synchronisation cloud automatique."
     ],
     [
-      "Reconnaissance vocale et ressources linguistiques",
-      "Saidfolio utilise SpeechAnalyzer et SpeechTranscriber d’Apple sur votre appareil. Apple peut télécharger ou mettre à jour les ressources linguistiques via ses services réseau. Cela ne transmet ni vos enregistrements ni vos transcriptions. Si la langue ou l’appareil est incompatible, l’audio sauvegardé est conservé sans recours à la reconnaissance dans le cloud."
+      "Reconnaissance et téléchargements",
+      "SpeechAnalyzer / SpeechTranscriber fonctionne sur l’appareil. Apple peut télécharger ou actualiser les langues. Les modèles Whisper facultatifs sont distribués via Apple-hosted Background Assets puis exécutés localement. Télécharger une ressource ne signifie pas envoyer l’audio ; pas de repli silencieux vers le cloud."
     ],
     [
       "Autorisations",
@@ -83,7 +83,7 @@
     ],
     [
       "Exportation, sauvegarde et suppression",
-      "Les fichiers sont exportés vers la destination choisie dans l’interface système et régis par sa politique. Selon vos réglages, les sauvegardes système peuvent inclure les données de l’app. Supprimez les enregistrements et notes depuis Saidfolio. Gérez séparément les copies exportées et sauvegardées. Le développeur ne peut ni accéder à vos données locales, ni les restaurer, ni les effacer à distance."
+      "La destination d’exportation est choisie par vous et suit sa politique. Les sauvegardes système peuvent contenir les données. Supprimer un modèle ne supprime pas vos contenus. Gérez séparément les copies. Le développeur ne peut pas consulter, restaurer ou effacer vos données locales à distance."
     ],
     [
       "Achats",

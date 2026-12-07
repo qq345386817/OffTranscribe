@@ -12,7 +12,6 @@ const pages = ['', 'support/', 'privacy/'];
 const storage = /\b(?:localStorage|sessionStorage|indexedDB|cookieStore|document\s*\.\s*cookie)\b/;
 const network = /\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|RTCPeerConnection)\b|https?:\/\//;
 const injected = /\b(?:new\s+Function|innerHTML|outerHTML|insertAdjacentHTML|document\s*\.\s*write)\b|\beval\s*\(/;
-const hiddenModels = /whisper|large v3|\bturbo\b|[13][.,](?:10|62)\s*gb/i;
 const policyIDs = ['policy-icloud','policy-notes',...Array.from({length:10},(_,i) => `policy-${i+1}`)];
 const bands = ['hero','demo','use-cases','thesis','workflow','devices','features','privacy','closing'];
 
@@ -54,12 +53,10 @@ function verifyCopy(locale, value, english, path) {
 
 for (const { key } of languages) {
   const c = content[key];
-  const localized = await readFile(new URL(`../src/locales/${key}.json`, import.meta.url), 'utf8');
-  assert.doesNotMatch(localized, hiddenModels, `${key}: removed model copy`);
   for (const platform of ['ios','macos']) {
     const description = appMetadata.locales[key][platform].description;
-    assert.equal(description.split(/\n\s*\n/).length, 11, `${key}: ${platform} metadata paragraphs`);
-    assert.doesNotMatch(description, hiddenModels);
+    assert.equal(description.split(/\n\s*\n/).length, 12, `${key}: ${platform} metadata paragraphs`);
+    assert.match(description, /Whisper/, `${key}: ${platform} optional Whisper description`);
   }
   for (const field of ['title','description','headline','intro','cta','availability','privacyHeading','privacyIntro','supportTitle','supportDescription','supportLead','contact','contactWarning','policyTitle','policyDescription','policyLead','effective','externalPolicies']) {
     assert.ok(typeof c[field] === 'string' && c[field].trim(), `${key}: ${field}`);
@@ -91,7 +88,6 @@ function verifyScripts(html, route) {
   assert.deepEqual(html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi), [schema[0], expectedScript], `${route}: script whitelist`);
   assert.equal((html.match(/<script\b/gi) || []).length, 2);
   assert.doesNotMatch(html, /\s(on[a-z]+)\s*=|<form\b|<iframe\b/i, `${route}: executable inline markup or form`);
-  assert.doesNotMatch(html, hiddenModels, `${route}: removed model copy in HTML`);
   return JSON.parse(schema[1]);
 }
 

@@ -53,7 +53,7 @@
     ],
     [
       "O que fazer se falhar?",
-      "Confira o idioma do áudio, o espaço livre e os recursos de idioma da Apple. Se precisar baixá-los, verifique a conexão. Reabra o app e tente novamente a tarefa salva em primeiro plano."
+      "Verifique idioma, rede para baixar e armazenamento. Prepare o mecanismo e tente novamente em primeiro plano. Turbo mantém limitações de validação. Se quiser outro mecanismo, escolha-o explicitamente para uma nova tarefa; não há troca automática."
     ],
     [
       "Onde ficam os dados?",
@@ -70,8 +70,8 @@
       "Gravações, originais, edições e pontos de retomada ficam locais. Não são enviados automaticamente ao desenvolvedor ou a servidores de transcrição. Não há conta ou sincronização automática na nuvem."
     ],
     [
-      "Reconhecimento de voz e recursos de idioma",
-      "Saidfolio usa SpeechAnalyzer e SpeechTranscriber da Apple no dispositivo. A Apple pode baixar ou atualizar recursos de idioma com seus serviços de rede. Isso não transmite áudios nem transcrições. Se o aparelho ou idioma não for compatível, o áudio salvo é preservado e o app não muda para reconhecimento na nuvem."
+      "Reconhecimento e downloads",
+      "SpeechAnalyzer / SpeechTranscriber funciona no dispositivo. A Apple pode baixar ou atualizar idiomas. Whisper opcional vem via Apple-hosted Background Assets e executa localmente. Baixar recursos não significa enviar áudio; não há alternativa automática na nuvem."
     ],
     [
       "Permissões",
@@ -83,7 +83,7 @@
     ],
     [
       "Exportação, backup e exclusão",
-      "As exportações vão para o local escolhido na interface do sistema, sujeito às práticas desse destino. Backups do sistema podem incluir dados do app conforme seus ajustes. Apague gravações e notas pelo Saidfolio. Gerencie as cópias exportadas ou de backup separadamente. O desenvolvedor não consegue acessar, restaurar ou apagar seu conteúdo local remotamente."
+      "O destino é escolhido por você e segue a política do serviço. Backups do sistema podem incluir dados. Excluir modelo não exclui conteúdo salvo; gerencie as cópias separadamente. O desenvolvedor não pode acessar, restaurar ou apagar dados locais remotamente."
     ],
     [
       "Compras",

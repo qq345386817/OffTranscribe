@@ -53,7 +53,7 @@
     ],
     [
       "Why did a download or transcription fail?",
-      "Check the audio language, available storage and whether Apple’s language resources are ready. For a resource download, check your connection. Reopen Saidfolio and retry the saved task in the foreground."
+      "Check the selected language, network availability for resource downloads, and available storage. Prepare the selected engine, keep the app open, then retry the saved task. Turbo is experimental and has known validation limitations. Choose another engine explicitly for a new task if needed; no automatic engine switch occurs."
     ],
     [
       "Where is my data? Can the developer recover it?",
@@ -70,8 +70,8 @@
       "Audio, original transcripts, edits, and task checkpoints are saved in the app’s local storage. Saidfolio does not automatically upload this content to the developer or a transcription server. There is no account system or automatic app-level cloud sync."
     ],
     [
-      "Speech recognition and language resources",
-      "Saidfolio uses Apple SpeechAnalyzer and SpeechTranscriber on-device. Apple may use its network services to download or update system language resources. These downloads do not transmit your audio or transcripts. When device or language support is unavailable, Saidfolio keeps the saved audio and does not switch to cloud recognition."
+      "Speech recognition and model downloads",
+      "Apple SpeechAnalyzer / SpeechTranscriber provides the default on-device recognition. Apple may download or update language resources. Optional Whisper Large V3 and Large V3 Turbo models use Apple-hosted Background Assets and run locally after installation. Resource downloads involve Apple network services, but are not audio or transcript uploads. Device or language limitations do not trigger a silent cloud fallback."
     ],
     [
       "Permissions",
@@ -83,7 +83,7 @@
     ],
     [
       "Exports, backups, and deletion",
-      "Exports go to the destination you select in the system sharing or file interface. That destination has its own privacy practices. System backups may include app data according to your settings. Use Saidfolio’s controls to delete recordings or notes. Manage separate backup and export copies at their destinations. The developer cannot remotely access, restore or erase your local content."
+      "Exports go to the destination you choose in the system sharing or file interface; that destination has its own data practices. Operating-system backups may contain app data depending on your settings. Delete recordings and optional Whisper models using the app’s controls; deleting a model does not delete saved recordings or text. Copies in backups or export destinations must be managed separately. The developer cannot remotely access, restore, or erase your local content."
     ],
     [
       "Purchases",

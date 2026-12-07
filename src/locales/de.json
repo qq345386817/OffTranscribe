@@ -53,7 +53,7 @@
     ],
     [
       "Was tun bei Fehlern?",
-      "Prüfe Sprache, Speicherplatz und den Status der Apple-Sprachressourcen. Falls ein Download nötig ist, prüfe die Verbindung. Öffne Saidfolio erneut und setze die gespeicherte Aufgabe im Vordergrund fort."
+      "Sprache, Download-Netz und freien Platz prüfen. Engine vorbereiten und im Vordergrund erneut versuchen. Turbo hat weiterhin offene Validierungspunkte. Eine andere Engine ausdrücklich für eine neue Aufgabe wählen; kein automatischer Wechsel."
     ],
     [
       "Wo sind meine Daten?",
@@ -70,8 +70,8 @@
       "Aufnahmen, Originaltext, Bearbeitungen und Prüfpunkte bleiben lokal. Keine automatische Übertragung an Entwickler oder Transkriptionsserver, keine Konten oder automatische Cloud-Synchronisation."
     ],
     [
-      "Spracherkennung und Sprachressourcen",
-      "Saidfolio nutzt Apples SpeechAnalyzer und SpeechTranscriber direkt auf dem Gerät. Apple kann Sprachressourcen über seine Netzwerkdienste laden oder aktualisieren. Dabei werden keine Aufnahmen oder Transkripte übertragen. Fehlt die Unterstützung für Gerät oder Sprache, bleibt der gespeicherte Ton erhalten und die App wechselt nicht zur Cloud-Erkennung."
+      "Erkennung und Downloads",
+      "SpeechAnalyzer / SpeechTranscriber erkennt auf dem Gerät. Apple kann Sprachressourcen laden und aktualisieren. Optionale Whisper-Modelle kommen über Apple-hosted Background Assets und laufen lokal. Ressourcendownload ist kein Audio-Upload; kein stiller Cloud-Ersatz."
     ],
     [
       "Berechtigungen",
@@ -83,7 +83,7 @@
     ],
     [
       "Export, Backup und Löschung",
-      "Exporte werden an das in der Teilen- oder Dateiansicht gewählte Ziel gesendet. Dort gilt dessen Datenschutzrichtlinie. Systembackups können je nach Einstellung App-Daten enthalten. Aufnahmen und Notizen kannst du in Saidfolio löschen. Verwalte exportierte Kopien und Sicherungen separat. Der Entwickler kann deine lokalen Inhalte nicht aus der Ferne einsehen, wiederherstellen oder löschen."
+      "Exportziele wählst du selbst; deren Regeln gelten. Systembackups können App-Daten enthalten. Modelllöschung entfernt keine gespeicherten Inhalte. Kopien separat verwalten. Der Entwickler kann lokale Daten nicht fernabfragen, wiederherstellen oder löschen."
     ],
     [
       "Käufe",

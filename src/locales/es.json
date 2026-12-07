@@ -53,7 +53,7 @@
     ],
     [
       "¿Y si falla?",
-      "Comprueba el idioma del audio, el espacio disponible y los recursos de Apple. Si falta descargarlos, revisa la conexión. Vuelve a abrir Saidfolio y reintenta la tarea guardada con la app en primer plano."
+      "Comprueba idioma, red para descargas y almacenamiento. Prepara el motor y reintenta en primer plano. Turbo conserva limitaciones de validación. Para otro motor, selecciónalo expresamente al crear una tarea nueva; no hay cambio automático."
     ],
     [
       "¿Dónde se guardan los datos?",
@@ -70,8 +70,8 @@
       "Audio, originales, ediciones y puntos de recuperación se guardan localmente. Sin envío automático al desarrollador o servidores de transcripción, cuentas ni sincronización automática en la nube."
     ],
     [
-      "Reconocimiento de voz y recursos de idioma",
-      "Saidfolio utiliza SpeechAnalyzer y SpeechTranscriber de Apple en el dispositivo. Apple puede descargar o actualizar recursos de idioma a través de sus servicios de red. Eso no transmite audio ni transcripciones. Si el dispositivo o el idioma no es compatible, Saidfolio conserva el audio guardado y no cambia al reconocimiento en la nube."
+      "Reconocimiento y descargas",
+      "SpeechAnalyzer / SpeechTranscriber funciona en el dispositivo. Apple puede descargar o actualizar idiomas. Whisper opcional se distribuye mediante Apple-hosted Background Assets y se ejecuta localmente. Descargar recursos no significa subir audio; no hay alternativa automática en la nube."
     ],
     [
       "Permisos",
@@ -83,7 +83,7 @@
     ],
     [
       "Exportar, respaldar y eliminar",
-      "La exportación va al destino elegido en la interfaz del sistema y se rige por las prácticas de ese destino. Las copias de seguridad del sistema pueden incluir datos de la app según tus ajustes. Elimina grabaciones y notas desde Saidfolio y gestiona las copias exportadas y de respaldo por separado. El desarrollador no puede acceder, restaurar ni borrar tu contenido local de forma remota."
+      "El destino lo eliges tú y se rige por su política. Las copias del sistema pueden incluir datos de la app. Borrar un modelo no borra contenido guardado; gestiona aparte las copias. El desarrollador no puede acceder, restaurar ni eliminar remotamente datos locales."
     ],
     [
       "Compras",
