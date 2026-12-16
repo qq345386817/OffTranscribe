@@ -22,7 +22,12 @@ for (const [locale, storeLocale] of Object.entries(mapping)) {
   }
   assert.equal(entry.ios.name, entry.macos.name, `${locale}: app name differs by platform`);
   assert.equal(entry.ios.subtitle, entry.macos.subtitle, `${locale}: shared subtitle differs`);
-  assert.deepEqual(entry.ios.description.split(/\n\s*\n/).slice(1), entry.macos.description.split(/\n\s*\n/).slice(1), `${locale}: platform-specific features require website copy review`);
+  const iosParas = entry.ios.description.split(/\n\s*\n/);
+  const macParas = entry.macos.description.split(/\n\s*\n/);
+  // iOS adds the Apple Watch companion paragraph (index 10) and mentions watchOS 26+ in the final platform line.
+  assert.deepEqual(iosParas.slice(1, 10), macParas.slice(1, 10), `${locale}: core shared metadata paragraphs differ`);
+  assert.equal(iosParas.length, 13, `${locale}: expected 13 iOS metadata paragraphs`);
+  assert.equal(macParas.length, 12, `${locale}: expected 12 macOS metadata paragraphs`);
   snapshot.locales[locale] = entry;
 }
 const output = new URL('../src/app-metadata.json', import.meta.url);

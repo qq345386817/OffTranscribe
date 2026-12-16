@@ -8,9 +8,9 @@
   "skip": "Zum Inhalt",
   "title": "Saidfolio — Sprachnotizen, Fotos und lokale Transkription",
   "headline": "Den Moment aufnehmen.<br>Die Worte wiederfinden.",
-  "intro": "Originalaufnahme, Transkript, Fotos und Ergänzungen bleiben in einem Eintrag. Auf iPhone, iPad und Mac aufnehmen, nachhören und ordnen.",
+  "intro": "Mit der Stimme beginnen. Originalaufnahme, Transkript, Fotos und Ergänzungen bleiben in einem Eintrag auf iPhone, iPad, Mac und Apple Watch.",
   "cta": "So funktioniert’s",
-  "availability": "App-Store-Veröffentlichung in Vorbereitung · Erste Version kostenlos",
+  "availability": "Im App Store verfügbar · Kostenlos, ohne Abo",
   "privacyHeading": "Datenschutz von Anfang an.",
   "privacyIntro": "Standardmäßig lokal gespeichert. Spracherkennung und Notizerstellung laufen auf dem Gerät; iCloud-Kopien bleiben aus, bis Sie sie aktivieren.",
   "supportTitle": "Hilfe, wenn du sie brauchst.",
@@ -21,11 +21,11 @@
   "faqs": [
     [
       "Ist die App verfügbar und kostenlos?",
-      "Saidfolio bereitet die öffentliche Veröffentlichung im App Store vor. Die erste Version ist kostenlos, ohne Abonnement, In-App-Käufe oder Testminutenlimit."
+      "Ja. Saidfolio ist im App Store für iPhone, iPad, Mac und Apple Watch verfügbar. Die App ist kostenlos, ohne Abonnement, In-App-Käufe oder Testminutenlimit."
     ],
     [
-      "Welche Geräte und Sprachen?",
-      "Ab iOS/iPadOS 26 oder macOS 26. Die Systemerkennung hängt auch von Hardware und Sprache ab. Fehlende Unterstützung wird erklärt; kein stiller Cloud-Wechsel. Die Oberfläche folgt der Systemsprache, die Audiosprache wählst du separat."
+      "Welche Geräte und Sprachen werden unterstützt?",
+      "Ab iOS/iPadOS 26, macOS 26 oder watchOS 26. Starte Aufnahmen direkt über Apple Watch, Widgets, Kontrollzentrum oder die Mac-Menüleiste; Watch-Aufnahmen werden zur lokalen Transkription ans gekoppelte iPhone übertragen. Die Systemerkennung hängt auch von Hardware und Sprache ab. Fehlende Unterstützung wird erklärt; kein stiller Cloud-Wechsel. Die Oberfläche folgt der Systemsprache, die Audiosprache wählst du separat."
     ],
     [
       "Wie funktioniert die Spracherkennung?",
@@ -63,11 +63,11 @@
   "policyTitle": "Datenschutz, verständlich erklärt.",
   "policyDescription": "Datenschutz bei Aufnahmen, Fotos, Transkripten, lokalen Notizen, optionalen iCloud-Kopien, Sprachressourcen und Support.",
   "policyLead": "Saidfolio wird von LuoPK entwickelt. Erkennung und unterstützte Notizgenerierung finden auf dem Gerät statt. Einträge bleiben standardmäßig lokal. Kopien über dein iCloud-Konto kannst du selbst einschalten. Diese Richtlinie umfasst auch Sprachressourcen, Website und Support.",
-  "effective": "Zuletzt aktualisiert: 29. November 2026",
+  "effective": "Zuletzt aktualisiert: 16. Dezember 2026",
   "policy": [
     [
       "Audio und Texte",
-      "Aufnahmen, Originaltext, Bearbeitungen und Prüfpunkte bleiben lokal. Keine automatische Übertragung an Entwickler oder Transkriptionsserver, keine Konten oder automatische Cloud-Synchronisation."
+      "Aufnahmen, Originaltext, Bearbeitungen und Prüfpunkte bleiben standardmäßig lokal gespeichert. Keine automatische Übertragung an Entwickler oder Transkriptionsserver, kein Konto und keine Cloud-Synchronisation, solange du deine optionale persönliche iCloud-Synchronisation nicht selbst aktivierst."
     ],
     [
       "Erkennung und Downloads",
@@ -176,8 +176,8 @@
   },
   "workflowLead": "Von der ersten Aufnahme bis zur fertigen Notiz kannst du jedes Detail am Original prüfen.",
   "devices": {
-    "heading": "Saidfolio auf iPhone, iPad und Mac",
-    "intro": "Drei Bildschirmgrößen, derselbe Ablauf mit Sprache als Ausgangspunkt.",
+    "heading": "Saidfolio auf iPhone, iPad, Mac und Apple Watch",
+    "intro": "Derselbe sprachgeführte Ablauf auf vier Apple-Geräten.",
     "englishCaptures": "App-Aufnahmen auf Englisch.",
     "platforms": {
       "iphone": {
@@ -205,6 +205,15 @@
           "Finde und höre einen bestimmten Abschnitt.",
           "Beim Fensterwechsel kann die Transkription weiterlaufen. Der Ruhezustand kann sie pausieren.",
           "Sichere eine Korrektur und exportiere sie in einen Ordner deiner Wahl."
+        ]
+      },
+      "watch": {
+        "heading": "Direkt vom Handgelenk starten",
+        "alt": "Saidfolio auf der Apple Watch mit Schnellaufnahme und laufender Aufnahme.",
+        "points": [
+          "Sprachnotiz über Watch-App, Komplikation oder Aktionstaste starten.",
+          "Auch ohne iPhone in Reichweite offline aufnehmen, pausieren und fortsetzen.",
+          "Übertragung ans gekoppelte iPhone zur lokalen Transkription auf dem Gerät."
         ]
       }
     }
@@ -259,5 +268,6 @@
   "freePrivacy": [
     "Kostenloser Start ohne Analyse und Konto",
     "Die erste Version hat kein Abo, keine In-App-Käufe und kein Testminutenlimit. Saidfolio verzichtet auf Werbung, Tracking, App-Analysen und Entwicklerkonten."
-  ]
+  ],
+  "downloadCta": "Im App Store laden"
 }

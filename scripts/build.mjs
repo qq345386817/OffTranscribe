@@ -1,5 +1,5 @@
 import { mkdir, writeFile, readFile, cp, rm } from 'node:fs/promises';
-import { content, origin, updated, github } from '../src/content.mjs';
+import { appStoreUrl, content, origin, updated, github } from '../src/content.mjs';
 import { languages } from '../src/languages.mjs';
 import { arrow, escape, icon, renderFaq } from '../src/markup.mjs';
 import { renderHome } from '../src/home.mjs';
@@ -12,10 +12,14 @@ await mkdir(out, { recursive: true });
 await cp(new URL('../public/', import.meta.url), out, { recursive: true });
 const tokens = JSON.parse(await readFile(new URL('../design-system/tokens.json', import.meta.url), 'utf8'));
 const rules = [];
+const darkRules = [];
 for (const family of ['color', 'spacing', 'radius', 'shadow', 'motion']) {
   for (const token of tokens[family].tokens) {
-    const value = typeof token.value === 'string' ? token.value : token.value.light;
-    rules.push(`--${token.name}:${value.replace(/\{([\w-]+)\}/g, 'var(--$1)')}`);
+    const lightVal = typeof token.value === 'string' ? token.value : token.value.light;
+    rules.push(`--${token.name}:${lightVal.replace(/\{([\w-]+)\}/g, 'var(--$1)')}`);
+    if (typeof token.value === 'object' && token.value.dark) {
+      darkRules.push(`--${token.name}:${token.value.dark.replace(/\{([\w-]+)\}/g, 'var(--$1)')}`);
+    }
   }
 }
 for (const [name, value] of Object.entries(tokens.type.families)) rules.push(`--font-${name}:${value}`);
@@ -24,7 +28,8 @@ for (const group of tokens.type.groups) for (const style of group.styles) {
     if (style[key] !== undefined) rules.push(`--${suffix}-${style.name}:${style[key]}`);
   }
 }
-const tokenCSS = `/* Generated from design-system/tokens.json. */\n:root{${rules.join(';')}}\n`;
+const darkBlock = darkRules.length ? `@media (prefers-color-scheme:dark){:root{color-scheme:dark;${darkRules.join(';')}}}\n` : '';
+const tokenCSS = `/* Generated from design-system/tokens.json. */\n:root{color-scheme:light dark;${rules.join(';')}}\n${darkBlock}`;
 const styleCSS = await readFile(new URL('../public/assets/style.css', import.meta.url), 'utf8');
 const fingerprint = text => createHash('sha256').update(text).digest('hex').slice(0,12);
 const tokenPath = `/assets/tokens.${fingerprint(tokenCSS)}.css`;
@@ -53,15 +58,19 @@ function layout(locale, page, body, title, description, noindex = false) {
   schema['@id'] = `${canonical}#${page || 'website'}`;
   if (!page && !noindex) schema.mainEntity = {
     '@type': 'SoftwareApplication', '@id': `${origin}/#app`, name: c.appName,
-    url: `${origin}${c.prefix}`, description: c.intro,
-    applicationCategory: 'ProductivityApplication', operatingSystem: ['iOS 26+', 'iPadOS 26+', 'macOS 26+'],
+    url: `${origin}${c.prefix}`, downloadUrl: appStoreUrl, description: c.intro,
+    applicationCategory: 'ProductivityApplication', operatingSystem: ['iOS 26+', 'iPadOS 26+', 'watchOS 26+', 'macOS 26+'],
     inLanguage: languages.map(language => language.lang), isAccessibleForFree: true,
-    creativeWorkStatus: 'PreRelease', image: `${origin}/assets/app-icon.png`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    creativeWorkStatus: 'Published', image: `${origin}/assets/app-icon.png`,
     featureList: [...c.steps, ...c.facts].map(([heading]) => heading)
   };
+  const canvasToken = tokens.color.tokens.find(t => t.name === 'canvas').value;
+  const themeLight = typeof canvasToken === 'string' ? canvasToken : canvasToken.light;
+  const themeDark = typeof canvasToken === 'string' ? canvasToken : (canvasToken.dark || canvasToken.light);
   return `<!doctype html>
-<html lang="${c.lang}" dir="${c.dir || 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="theme-color" content="${tokens.color.tokens.find(t => t.name === 'canvas').value}"><meta name="google-site-verification" content="pv4XuOXnl0JMd90xPgUzJcC5JU2HUZamajjTr78mhSY"><meta name="msvalidate.01" content="EB3CD126168CE9A9F8662F6EE364500E">${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">${alternate}<link rel="alternate" hreflang="x-default" href="${origin}${pathFor('en', page)}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Saidfolio"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}/assets/app-icon.png"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="1024"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/touch-icon.png"><link rel="stylesheet" href="${tokenPath}"><link rel="stylesheet" href="${stylePath}"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script><script src="${interactionPath}" defer></script></head>
-<body id="top"><a class="skip" href="#main">${c.skip}</a><header class="site-header"><div class="wrap header"><a class="brand" href="${c.prefix}"><img src="/assets/favicon.png" alt="" width="32" height="32">Saidfolio</a><nav aria-label="${c.navigation}">${nav}</nav>${languageMenu}</div></header>${body}<footer class="site-footer"><div class="wrap footer"><div><a class="brand footer-brand" href="${c.prefix}"><img src="/assets/favicon.png" alt="" width="32" height="32">Saidfolio</a><p class="footer-formats" dir="ltr">iPhone · iPad · Mac</p><p class="footer-formats" dir="ltr">TXT · Markdown · SRT · PDF</p></div><nav aria-label="${c.navigation}">${nav}<a href="${github}">GitHub</a></nav><p class="copyright">${c.footer}</p></div></footer>${top}</body></html>`;
+<html lang="${c.lang}" dir="${c.dir || 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="theme-color" media="(prefers-color-scheme: light)" content="${themeLight}"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="${themeDark}"><meta name="google-site-verification" content="pv4XuOXnl0JMd90xPgUzJcC5JU2HUZamajjTr78mhSY"><meta name="msvalidate.01" content="EB3CD126168CE9A9F8662F6EE364500E">${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">${alternate}<link rel="alternate" hreflang="x-default" href="${origin}${pathFor('en', page)}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Saidfolio"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}/assets/app-icon.png"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="1024"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/touch-icon.png"><link rel="stylesheet" href="${tokenPath}"><link rel="stylesheet" href="${stylePath}"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script><script src="${interactionPath}" defer></script></head>
+<body id="top"><a class="skip" href="#main">${c.skip}</a><header class="site-header"><div class="wrap header"><a class="brand" href="${c.prefix}"><img src="/assets/favicon.png" alt="" width="32" height="32">Saidfolio</a><nav aria-label="${c.navigation}">${nav}</nav>${languageMenu}</div></header>${body}<footer class="site-footer"><div class="wrap footer"><div><a class="brand footer-brand" href="${c.prefix}"><img src="/assets/favicon.png" alt="" width="32" height="32">Saidfolio</a><p class="footer-formats" dir="ltr">iPhone · iPad · Mac · Apple Watch</p><p class="footer-formats" dir="ltr">TXT · Markdown · SRT · PDF</p></div><nav aria-label="${c.navigation}">${nav}<a href="${appStoreUrl}" rel="noopener">App Store</a><a href="${github}">GitHub</a></nav><p class="copyright">${c.footer}</p></div></footer>${top}</body></html>`;
 }
 
 for (const [locale, c] of Object.entries(content)) {
@@ -88,7 +97,7 @@ let commit = process.env.CF_PAGES_COMMIT_SHA;
 if (!commit) { try { commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: new URL('../', import.meta.url), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { commit = null; } }
 await writeFile(new URL('deployment.json', out), JSON.stringify({
   commit: /^[a-f0-9]{40}$/.test(commit || '') ? commit : null,
-  contentUpdated: updated, appName: content.en.appName, appAvailability: 'pre-release',
+  contentUpdated: updated, appName: content.en.appName, appAvailability: 'live', appStoreId: '6840204638',
   metadataSHA256: createHash('sha256').update(await readFile(new URL('../src/app-metadata.json', import.meta.url))).digest('hex'),
   canonicalPages: urls.length
 }, null, 2) + '\n');

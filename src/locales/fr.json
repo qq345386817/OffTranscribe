@@ -8,9 +8,9 @@
   "skip": "Aller au contenu",
   "title": "Saidfolio — Notes vocales, photos et transcription locale",
   "headline": "Enregistrez l’instant.<br>Retrouvez les mots.",
-  "intro": "Gardez le son original, la transcription, les photos et les ajouts dans une même note. Enregistrez, réécoutez et organisez sur iPhone, iPad et Mac.",
+  "intro": "Commencez par la voix. Gardez le son original, la transcription, les photos et les ajouts dans un même enregistrement sur iPhone, iPad, Mac et Apple Watch.",
   "cta": "Voir le fonctionnement",
-  "availability": "Bientôt sur l’App Store · Première version gratuite",
+  "availability": "Disponible dans l’App Store · Gratuit, sans abonnement",
   "privacyHeading": "La confidentialité, dès la conception.",
   "privacyIntro": "Stockage local par défaut. Reconnaissance et génération de notes restent sur l’appareil ; les copies iCloud sont facultatives et désactivées jusqu’à votre choix.",
   "supportTitle": "Un coup de main, au bon moment.",
@@ -21,11 +21,11 @@
   "faqs": [
     [
       "L’app est-elle disponible et gratuite ?",
-      "Saidfolio prépare sa sortie publique sur l’App Store. La première version est gratuite, sans abonnement, achat intégré ni limite d’essai."
+      "Oui. Saidfolio est disponible dans l’App Store pour iPhone, iPad, Mac et Apple Watch. L’application est gratuite, sans abonnement, achat intégré ni limite de minutes."
     ],
     [
-      "Quels appareils et langues ?",
-      "iOS/iPadOS 26 ou macOS 26 minimum. La reconnaissance système dépend aussi du matériel et de la langue. Une incompatibilité est expliquée, sans bascule silencieuse vers le cloud. La langue de l’interface suit le système ; celle de l’audio se choisit séparément."
+      "Quels appareils et langues sont pris en charge ?",
+      "Nécessite iOS/iPadOS 26, macOS 26 ou watchOS 26 ou ultérieur. Lancez un enregistrement depuis l’Apple Watch, les widgets, le Centre de contrôle ou la barre des menus Mac ; les mémos de la montre sont transférés vers l’iPhone jumelé pour être transcrits sur l’appareil. La reconnaissance système dépend aussi du matériel et de la langue. Sans prise en charge, l’app l’explique sans basculer vers le cloud. L’interface suit le système ; la langue audio se choisit à part."
     ],
     [
       "Comment fonctionne la reconnaissance vocale ?",
@@ -63,11 +63,11 @@
   "policyTitle": "La confidentialité, en clair.",
   "policyDescription": "Gestion des enregistrements, des photos, des transcriptions, des notes locales, des copies iCloud facultatives et des demandes d’assistance.",
   "policyLead": "Saidfolio est développé par LuoPK. La reconnaissance vocale et la génération de notes compatible s’effectuent sur l’appareil. Les fiches y sont conservées par défaut. Vous pouvez activer les copies dans votre compte iCloud. Cette politique couvre aussi les ressources linguistiques, le site et l’assistance.",
-  "effective": "Dernière mise à jour : 29 novembre 2026",
+  "effective": "Dernière mise à jour : 16 décembre 2026",
   "policy": [
     [
       "Enregistrements et textes",
-      "Audio, texte d’origine, corrections et points de reprise sont stockés localement. Aucun envoi automatique au développeur ou à un serveur de transcription, aucun compte ni synchronisation cloud automatique."
+      "Les enregistrements, textes d’origine, corrections et points de reprise restent par défaut dans le stockage local de l’app. Aucun envoi automatique au développeur ou à un serveur, aucun compte, et aucune synchronisation cloud tant que vous n’activez pas votre propre synchronisation iCloud."
     ],
     [
       "Reconnaissance et téléchargements",
@@ -176,8 +176,8 @@
   },
   "workflowLead": "Du premier enregistrement aux notes finales, revenez à la source pour vérifier un détail.",
   "devices": {
-    "heading": "Saidfolio sur iPhone, iPad et Mac",
-    "intro": "Retrouvez le même parcours vocal sur trois tailles d’écran.",
+    "heading": "Saidfolio sur iPhone, iPad, Mac et Apple Watch",
+    "intro": "Le même flux centré sur la voix sur quatre appareils Apple.",
     "englishCaptures": "Captures de l’app en anglais.",
     "platforms": {
       "iphone": {
@@ -205,6 +205,15 @@
           "Repérez et réécoutez un passage précis.",
           "La transcription peut continuer lorsque vous changez de fenêtre. La veille peut la suspendre.",
           "Enregistrez une copie corrigée et exportez-la vers le dossier de votre choix."
+        ]
+      },
+      "watch": {
+        "heading": "Enregistrez depuis le poignet",
+        "alt": "Saidfolio sur Apple Watch affichant l’écran d’accueil et l’enregistrement.",
+        "points": [
+          "Démarrez depuis l’app Watch, une complication ou le bouton Action.",
+          "Enregistrez hors ligne sans iPhone à portée, avec pause et reprise.",
+          "Transfert vers votre iPhone jumelé pour la transcription sur l’appareil."
         ]
       }
     }
@@ -259,5 +268,6 @@
   "freePrivacy": [
     "Première version gratuite, sans suivi ni compte",
     "La première version est sans abonnement, achat intégré ni limite d’essai. Saidfolio ne contient ni publicité, ni suivi, ni mesure d’usage, ni compte développeur."
-  ]
+  ],
+  "downloadCta": "Télécharger dans l’App Store"
 }

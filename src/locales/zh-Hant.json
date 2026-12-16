@@ -8,9 +8,9 @@
   "skip": "跳至主要內容",
   "title": "Saidfolio — 語音記錄、照片與裝置端轉寫",
   "headline": "錄下當下。<br>找回那句話。",
-  "intro": "從語音開始，把原音、轉寫、照片與後續補充留在同一筆記錄裡。在 iPhone、iPad 和 Mac 上重聽、校對與整理。",
+  "intro": "從語音開始，把原音、轉寫、照片與後續補充留在同一筆記錄裡。在 iPhone、iPad、Mac 和 Apple Watch 上隨時記錄、重聽與整理。",
   "cta": "了解使用流程",
-  "availability": "正在準備 App Store 首發 · 第一版免費",
+  "availability": "已在 App Store 上架 · 免費無訂閱",
   "privacyHeading": "隱私，融入設計。",
   "privacyIntro": "預設儲存在本機，轉寫與筆記生成都在裝置端完成。iCloud 副本同步預設關閉，由你主動開啟。",
   "supportTitle": "需要協助時，從這裡開始。",
@@ -21,11 +21,11 @@
   "faqs": [
     [
       "App 上架了嗎？是否免費？",
-      "Saidfolio 正在準備 App Store 首次公開發行。首版免費，沒有訂閱、App 內購買或試用分鐘限制。"
+      "已經上架。Saidfolio 已於 App Store 推出，支援 iPhone、iPad、Mac 與 Apple Watch。免費使用，沒有訂閱、App 內購買或試用分鐘限制。"
     ],
     [
       "支援哪些裝置和語言？",
-      "需要 iOS/iPadOS 26 或 macOS 26 以上。系統辨識另取決於裝置與音訊語言；不支援時會說明，不會自動改用雲端。介面跟隨系統語言，辨識語言另外選擇。"
+      "需要 iOS/iPadOS 26、macOS 26 或 watchOS 26 以上版本。可透過 Apple Watch、小工具、控制中心或 Mac 選單列快速開錄，手錶錄音會傳回配對的 iPhone 在裝置端完成轉寫。系統辨識另取決於裝置與音訊語言；不支援時會說明，不會自動改用雲端。介面跟隨系統語言，辨識語言另外選擇。"
     ],
     [
       "語音辨識如何運作？",
@@ -63,11 +63,11 @@
   "policyTitle": "用清楚的話，說明隱私。",
   "policyDescription": "Saidfolio 如何處理錄音、照片、逐字稿、裝置端筆記、iCloud 副本、語言資源與支援請求。",
   "policyLead": "Saidfolio 由 LuoPK 開發。語音辨識與支援的筆記生成在裝置上完成，紀錄預設留在本機。你可以主動開啟個人 iCloud 副本同步。本政策也涵蓋語言資源、網站與支援。",
-  "effective": "最後更新：2026 年 11 月 29 日",
+  "effective": "最後更新：2026 年 12 月 16 日",
   "policy": [
     [
       "錄音與文字",
-      "音訊、原始文字、編輯稿和檢查點儲存在 App 本機，不會自動上傳至開發者或辨識伺服器。沒有帳號或 App 層級自動雲端同步。"
+      "音訊、原始文字、編輯稿和檢查點預設儲存在 App 本機，不會自動上傳至開發者或辨識伺服器。沒有帳號系統，預設不開啟雲端同步，僅在你主動啟用個人 iCloud 同步時複製副本。"
     ],
     [
       "辨識與資源下載",
@@ -176,8 +176,8 @@
   },
   "workflowLead": "從第一段錄音到整理成稿，需要查證的細節隨時可以回聽。",
   "devices": {
-    "heading": "在 iPhone、iPad 與 Mac 上使用 Saidfolio",
-    "intro": "三種螢幕，同一套語音優先流程。",
+    "heading": "在 iPhone、iPad、Mac 與 Apple Watch 上使用 Saidfolio",
+    "intro": "同一套語音優先流程，跨四款 Apple 裝置無縫銜接。",
     "englishCaptures": "App 截圖為英文介面。",
     "platforms": {
       "iphone": {
@@ -205,6 +205,15 @@
           "定位並回聽指定的錄音片段。",
           "切換 Mac 視窗時轉寫可繼續，睡眠可能使其暫停。",
           "儲存校訂副本，再匯出到指定資料夾。"
+        ]
+      },
+      "watch": {
+        "heading": "抬腕即錄，回到手機完成轉寫",
+        "alt": "Apple Watch 上的 Saidfolio 語音備忘與錄音畫面。",
+        "points": [
+          "從手錶 App、錶面複雜功能或動作按鈕一鍵開始錄音。",
+          "未帶 iPhone 也能離線錄製，並支援暫停與繼續。",
+          "完成後自動傳回配對的 iPhone，在裝置端進行本地轉寫。"
         ]
       }
     }
@@ -259,5 +268,6 @@
   "freePrivacy": [
     "首版免費、無統計、免帳號",
     "首版沒有訂閱、App 內購買或試用分鐘限制。Saidfolio 沒有廣告、追蹤或分析，也不用向開發者註冊帳號。"
-  ]
+  ],
+  "downloadCta": "在 App Store 下載"
 }

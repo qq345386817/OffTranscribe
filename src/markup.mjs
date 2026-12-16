@@ -18,6 +18,7 @@ const icons = {
   phone: '<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M10 5h4"/>',
   tablet: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 18h4"/>',
   desktop: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/>',
+  watch: '<rect x="7" y="6" width="10" height="12" rx="2.5"/><path d="M9 6V3.5A1.5 1.5 0 0 1 10.5 2h3A1.5 1.5 0 0 1 15 3.5V6M9 18v2.5A1.5 1.5 0 0 0 10.5 22h3a1.5 1.5 0 0 0 1.5-1.5V18M17 10h1.5"/>',
   up: '<path d="M12 20V4m-6 6 6-6 6 6"/>',
   plus: '<path d="M5 12h14M12 5v14"/>',
   lock: '<rect x="5" y="10" width="14" height="12" rx="3"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v3"/>'

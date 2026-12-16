@@ -2,7 +2,7 @@ import { access, readFile, readdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
-import { appMetadata, content, origin } from '../src/content.mjs';
+import { appMetadata, appStoreUrl, content, origin } from '../src/content.mjs';
 import { languages } from '../src/languages.mjs';
 
 const root = new URL('../dist/', import.meta.url);
@@ -53,12 +53,12 @@ function verifyCopy(locale, value, english, path) {
 
 for (const { key } of languages) {
   const c = content[key];
-  for (const platform of ['ios','macos']) {
+  for (const [platform, expectedParagraphs] of [['ios', 13], ['macos', 12]]) {
     const description = appMetadata.locales[key][platform].description;
-    assert.equal(description.split(/\n\s*\n/).length, 12, `${key}: ${platform} metadata paragraphs`);
+    assert.equal(description.split(/\n\s*\n/).length, expectedParagraphs, `${key}: ${platform} metadata paragraphs`);
     assert.match(description, /Whisper/, `${key}: ${platform} optional Whisper description`);
   }
-  for (const field of ['title','description','headline','intro','cta','availability','privacyHeading','privacyIntro','supportTitle','supportDescription','supportLead','contact','contactWarning','policyTitle','policyDescription','policyLead','effective','externalPolicies']) {
+  for (const field of ['title','description','headline','intro','cta','downloadCta','availability','privacyHeading','privacyIntro','supportTitle','supportDescription','supportLead','contact','contactWarning','policyTitle','policyDescription','policyLead','effective','externalPolicies']) {
     assert.ok(typeof c[field] === 'string' && c[field].trim(), `${key}: ${field}`);
   }
   for (const [field, count] of [['nav',4],['steps',3],['facts',4],['faqs',12],['policy',12]]) {
@@ -74,7 +74,7 @@ for (const { key } of languages) {
   }
   assert.equal(c.demo.examples.length, 3);
   assert.equal(c.useCases.items.length, 6);
-  assert.equal(Object.keys(c.devices.platforms).length, 3);
+  assert.equal(Object.keys(c.devices.platforms).length, 4);
   assert.equal(c.deepDives.length, 4);
   for (const example of c.demo.examples) {
     assert.notEqual(example.original, example.corrected);
@@ -120,12 +120,16 @@ for (const language of languages) {
       assert.equal(app['@type'], 'SoftwareApplication');
       assert.equal(app.name, content[language.key].appName);
       assert.equal(app['@id'], `${origin}/#app`);
-      assert.equal(app.creativeWorkStatus, 'PreRelease');
-      for (const field of ['offers','aggregateRating','downloadUrl']) assert.ok(!(field in app));
+      assert.equal(app.creativeWorkStatus, 'Published');
+      assert.equal(app.downloadUrl, appStoreUrl);
+      assert.equal(app.offers?.price, '0');
+      assert.ok(app.operatingSystem.includes('watchOS 26+'));
+      assert.ok(html.includes(`href="${appStoreUrl}"`), `${route}: missing App Store CTA link`);
+      assert.ok(!('aggregateRating' in app));
       for (const feature of app.featureList) assert.ok(html.includes(feature.replaceAll('&','&amp;')), `${route}: structured feature must be visible`);
       assert.deepEqual([...html.matchAll(/data-band="([^"]+)"/g)].map(match => match[1]), bands);
       assert.equal((html.match(/data-example>/g) || []).length, 3);
-      assert.equal((html.match(/data-device="/g) || []).length, 3);
+      assert.equal((html.match(/data-device="/g) || []).length, 4);
       assert.equal((html.match(/class="wrap feature-row"/g) || []).length, 4);
       assert.equal((html.match(/<div class="faq">[\s\S]*?<\/div>/)?.[0].match(/<details>/g) || []).length, 4);
       for (const tag of html.matchAll(/<img\b[^>]+src="\/assets\/screens\/[^>]+>/g)) {
@@ -156,7 +160,7 @@ for (const language of languages) {
   }
 }
 
-const sizes = { 'iphone-record': 65000, 'iphone-search': 65000, 'ipad-workspace': 110000, 'mac-workspace': 120000 };
+const sizes = { 'iphone-record': 65000, 'iphone-search': 65000, 'ipad-workspace': 110000, 'mac-workspace': 120000, 'watch-home': 45000, 'watch-recording': 45000 };
 const screenDir = new URL('assets/screens/', root);
 const captures = await readdir(screenDir);
 let total = 0;
@@ -169,7 +173,7 @@ for (const [slot, limit] of Object.entries(sizes)) {
     total += size;
   }
 }
-assert.ok(total <= 720000, 'Eight capture files exceed 720 KB');
+assert.ok(total <= 840000, 'Twelve required capture files exceed 840 KB');
 const missing = await read('404.html');
 verifyScripts(missing, '/404.html');
 assert.ok(missing.includes('content="noindex"') && !missing.includes('rel="canonical"'));
@@ -177,4 +181,4 @@ assert.match(await read('robots.txt'), new RegExp('Sitemap: ' + origin + '/sitem
 const deployment = JSON.parse(await read('deployment.json'));
 assert.equal(deployment.appName, content.en.appName);
 assert.equal(deployment.canonicalPages, 33);
-console.log(`PASS: ${languages.length} locales / ${urls.length} pages, nine home sections, metadata and SEO parity, preserved URLs and anchors, vetted ${interaction.length} B script / ${gzipSync(interaction).length} B gzip, ${total} B across eight required captures.`);
+console.log(`PASS: ${languages.length} locales / ${urls.length} pages, nine home sections, 4 devices, live App Store CTA, metadata and SEO parity, vetted ${interaction.length} B script / ${gzipSync(interaction).length} B gzip, ${total} B across twelve required captures.`);

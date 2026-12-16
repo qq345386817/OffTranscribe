@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { languages } from './languages.mjs';
 export const origin = 'https://offtranscribe.luopeike.com';
-export const updated = '2026-12-06';
+export const updated = '2026-12-16';
+export const appStoreUrl = 'https://apps.apple.com/app/id6840204638';
 export const github = 'https://github.com/qq345386817/OffTranscribe';
 export const supportEmail = 'cameoshell09@gmail.com';
 export const appMetadata = JSON.parse(await readFile(new URL('./app-metadata.json', import.meta.url), 'utf8'));
@@ -14,8 +15,8 @@ for (const language of languages) {
   const metadata = appMetadata.locales[language.key];
   assert.ok(metadata?.ios && metadata?.macos, `Missing metadata: ${language.key}`);
   const paragraphs = metadata.ios.description.split(/\n\s*\n/);
-  assert.equal(paragraphs.length, 12, `Review the changed metadata structure: ${language.key}`);
-  assert.ok(paragraphs[6].includes('Whisper') && paragraphs[8].includes('iCloud') && paragraphs[4].includes('SRT') && paragraphs[10].includes('SRT'));
+  assert.equal(paragraphs.length, 13, `Review the changed metadata structure: ${language.key}`);
+  assert.ok(paragraphs[6].includes('Whisper') && paragraphs[8].includes('iCloud') && paragraphs[4].includes('SRT') && paragraphs[11].includes('SRT'));
   const section = index => {
     const [heading, ...lines] = paragraphs[index].split('\n');
     assert.ok(heading && lines.join(' ').trim(), `Missing section ${index}: ${language.key}`);
