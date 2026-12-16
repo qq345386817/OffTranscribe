@@ -206,6 +206,8 @@ mark { padding-inline: .14em; border-radius: 3px; color: var(--ink); background:
 .iphone-shot:nth-child(2) { transform: translateY(12px) }
 .ipad-shot { inline-size: min(100%, 570px, calc((var(--media-height) - 10px) * 1.33)); border-radius: clamp(13px, 2.5vw, 20px); }
 .mac-shot { inline-size: min(100%, calc((var(--media-height) - 10px) * 1.6)); border-radius: clamp(8px, 1.5vw, 16px); }
+.watch-shot { inline-size: min(44%, 212px, calc((var(--media-height) - 24px) * .84)); border-radius: clamp(24px, 3.6vw, 42px); border-width: 7px; }
+.watch-shot:nth-child(2) { transform: translateY(10px) }
 .device-copy h3 { margin-block: 5px 12px }
 .device-copy ul { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
 .device-copy li { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 9px; color: var(--ink); font-size: var(--size-small) }
@@ -239,7 +241,7 @@ mark { padding-inline: .14em; border-radius: 3px; color: var(--ink); background:
 .export-art .feature-sheet { display: grid; justify-items: center; gap: 6px; padding: 10px 6px; }
 .export-art .feature-sheet:nth-child(even) { transform: translateY(7px) }
 .export-art .feature-sheet svg { inline-size: 25px; block-size: 25px }
-.privacy-band { --privacy-highlight: color-mix(in srgb, var(--brand-bright) 88%, var(--paper)); background: var(--deep); color: var(--paper); }
+.privacy-band { --privacy-highlight: color-mix(in srgb, var(--brand-bright) 88%, var(--deep-ink)); background: var(--deep); color: var(--deep-ink); }
 .privacy-overview { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); align-items: center; gap: clamp(25px, 5vw, 78px); }
 .privacy-band :focus-visible { outline-color: var(--privacy-highlight) }
 .privacy-copy .privacy-mark { inline-size: 38px; block-size: 38px; color: var(--privacy-highlight); margin-block-end: var(--space-4) }
@@ -354,6 +356,8 @@ mark { padding-inline: .14em; border-radius: 3px; color: var(--ink); background:
   .device-shot { max-block-size: 100%; }
   .iphone-shot { inline-size: min(41%, 156px, calc((var(--media-height) - 12px) * .46)); }
   .iphone-shot:nth-child(2) { transform: translateY(4px) }
+  .watch-shot { inline-size: min(42%, 156px, calc((var(--media-height) - 16px) * .84)); border-radius: 26px; border-width: 5px; }
+  .watch-shot:nth-child(2) { transform: translateY(4px) }
   .device-tabs { border-radius: var(--radius-sheet); }
   .device-tabs button { min-inline-size: 58px; padding-inline: 8px; }
   .device-tabs button svg { display: none; }
