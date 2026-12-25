@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { languages } from './languages.mjs';
 export const origin = 'https://offtranscribe.luopeike.com';
-export const updated = '2026-12-16';
+export const updated = '2026-12-23';
 export const appStoreUrl = 'https://apps.apple.com/app/id6840204638';
 export const github = 'https://github.com/qq345386817/OffTranscribe';
 export const supportEmail = 'cameoshell09@gmail.com';

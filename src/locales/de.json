@@ -63,7 +63,7 @@
   "policyTitle": "Datenschutz, verständlich erklärt.",
   "policyDescription": "Datenschutz bei Aufnahmen, Fotos, Transkripten, lokalen Notizen, optionalen iCloud-Kopien, Sprachressourcen und Support.",
   "policyLead": "Saidfolio wird von LuoPK entwickelt. Erkennung und unterstützte Notizgenerierung finden auf dem Gerät statt. Einträge bleiben standardmäßig lokal. Kopien über dein iCloud-Konto kannst du selbst einschalten. Diese Richtlinie umfasst auch Sprachressourcen, Website und Support.",
-  "effective": "Zuletzt aktualisiert: 16. Dezember 2026",
+  "effective": "Zuletzt aktualisiert: 23. Dezember 2026",
   "policy": [
     [
       "Audio und Texte",
@@ -75,7 +75,7 @@
     ],
     [
       "Berechtigungen",
-      "Mikrofonzugriff wird beim gewählten Aufnehmen angefragt. Dateien wählst du über den Systemdialog aus. Berechtigungen sind in den Systemeinstellungen verwaltbar; Ablehnung erlaubt keine Hintergrundaufnahme."
+      "Mikrofonzugriff wird beim gewählten Aufnehmen angefragt. Dateien wählst du über den Systemdialog aus. Berechtigungen sind in den Systemeinstellungen verwaltbar; Ablehnung erlaubt keine Hintergrundaufnahme. Bei optionalen Erinnerungen oder biometrischer Sperre wird die Mitteilungsberechtigung nur beim Planen abgefragt; Face ID / Touch ID läuft ausschließlich lokal."
     ],
     [
       "Analyse, Werbung und Diagnose",
@@ -166,7 +166,7 @@
       "Vor-Ort-Termine",
       "Vorlesungen",
       "Sprachmemos",
-      "Importiertes Audio"
+      "Audio & Video"
     ]
   },
   "thesis": {
@@ -184,7 +184,7 @@
         "heading": "Direkt vor Ort aufnehmen",
         "alt": "Aufnahme und Zitatsuche in Saidfolio auf dem iPhone.",
         "points": [
-          "Starte mit dem Mikrofon und ergänze Fotos oder Text.",
+          "Aufnehmen und Marker, Kurznotizen oder Fotos ohne Unterbrechung setzen.",
           "Eine laufende Aufnahme kann bei gesperrtem Bildschirm weiterlaufen.",
           "Finde eine Stelle über ihren Wortlaut wieder."
         ]
@@ -195,14 +195,14 @@
         "points": [
           "Lies lange Transkripte auf dem größeren Bildschirm.",
           "Höre das Original beim Korrigieren an.",
-          "Behalte Fotos und Notizen im selben Eintrag."
+          "Sieh Highlights, Fotos und Aufgaben aller Einträge auf dem großen Display."
         ]
       },
       "mac": {
         "heading": "Lange Aufnahmen bearbeiten",
         "alt": "Tonpassage und Transkript in Saidfolio auf dem Mac.",
         "points": [
-          "Finde und höre einen bestimmten Abschnitt.",
+          "Stille überspringen und Sprachverstärkung für schnelle Zitatsuche in Audio und Video.",
           "Beim Fensterwechsel kann die Transkription weiterlaufen. Der Ruhezustand kann sie pausieren.",
           "Sichere eine Korrektur und exportiere sie in einen Ordner deiner Wahl."
         ]
@@ -213,7 +213,7 @@
         "points": [
           "Sprachnotiz über Watch-App, Komplikation oder Aktionstaste starten.",
           "Auch ohne iPhone in Reichweite offline aufnehmen, pausieren und fortsetzen.",
-          "Übertragung ans gekoppelte iPhone zur lokalen Transkription auf dem Gerät."
+          "Beim Aufnehmen Markieren tippen; Zeitmarken und Ton landen lokal am iPhone."
         ]
       }
     }
@@ -221,7 +221,7 @@
   "deepDives": [
     {
       "title": "Ein Eintrag für den ganzen Zusammenhang.",
-      "detail": "Beginne mit Ton und ergänze später Fotos, Text oder weitere Aufnahmen.",
+      "detail": "Mit Audio starten. Marker, Kurznotizen, Fotos oder lokal extrahierter Videoton bleiben gemeinsam in einem Eintrag.",
       "tags": [
         "Originalton",
         "Fotos und Ergänzungen"
@@ -229,7 +229,7 @@
     },
     {
       "title": "Anhören und eine Kopie korrigieren.",
-      "detail": "Finde die Stelle im Text und höre die Originalaufnahme. Korrigiere Namen, Zahlen oder Sprecherangaben in einer separaten Kopie.",
+      "detail": "Stille überspringen und Originalton nachhören. Wörterbuch und Sprecherlabel wirken nur auf einer eigenen Kopie.",
       "tags": [
         "Zeitmarken",
         "Separate Kopie"
@@ -245,7 +245,7 @@
     },
     {
       "title": "Nimm deine Arbeit mit.",
-      "detail": "Exportiere Originaltranskript und Korrekturfassung getrennt als TXT oder bei gültigen Zeitangaben als SRT-Untertitel. Teile Notizen als Markdown oder erstelle einen PDF-Bericht mit Fotos und Text.",
+      "detail": "Saubere Kopie mit einem Tipp oder getrennte TXT-/SRT-Exporte; Notizen als Markdown oder zeitmarkierten PDF-Bericht teilen.",
       "tags": [
         "Offene Formate",
         "Fotoberichte"

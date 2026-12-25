@@ -63,7 +63,7 @@
   "policyTitle": "Privacidade, sem complicação.",
   "policyDescription": "Tratamento de gravações, fotos, transcrições, notas locais, cópias opcionais no iCloud, recursos de idioma e solicitações de suporte.",
   "policyLead": "Saidfolio é desenvolvido por LuoPK. O reconhecimento de voz e a geração de notas compatível acontecem no dispositivo. Os registros ficam no aparelho por padrão. Você pode ativar cópias na sua conta do iCloud. A política também cobre recursos de idioma, site e suporte.",
-  "effective": "Última atualização: 16 de dezembro de 2026",
+  "effective": "Última atualização: 23 de dezembro de 2026",
   "policy": [
     [
       "Áudio e textos",
@@ -75,7 +75,7 @@
     ],
     [
       "Permissões",
-      "O microfone é solicitado ao escolher gravar. Arquivos são escolhidos no seletor do sistema. Gerencie permissões nos ajustes; recusar não autoriza gravação em segundo plano."
+      "O microfone é solicitado ao escolher gravar. Arquivos são escolhidos no seletor do sistema. Gerencie permissões nos ajustes; recusar não autoriza gravação em segundo plano. Se ativar lembretes locais ou bloqueio biométrico, a permissão de notificação só é pedida ao agendar um lembrete e o Face ID / Touch ID roda localmente."
     ],
     [
       "Análise, anúncios e diagnósticos",
@@ -166,7 +166,7 @@
       "Visitas de campo",
       "Aulas e palestras",
       "Notas de voz",
-      "Áudio importado"
+      "Áudio e vídeo"
     ]
   },
   "thesis": {
@@ -184,7 +184,7 @@
         "heading": "Grave na hora",
         "alt": "Telas de gravação e busca por frase do Saidfolio no iPhone.",
         "points": [
-          "Comece pelo microfone e adicione fotos ou texto depois.",
+          "Grave e adicione marcas, notas rápidas ou fotos sem interromper o som.",
           "Uma gravação já iniciada pode continuar com a tela bloqueada.",
           "Use as palavras que lembra para encontrar um trecho."
         ]
@@ -195,14 +195,14 @@
         "points": [
           "Leia transcrições longas na tela maior.",
           "Escute o original enquanto revisa a cópia.",
-          "Mantenha as fotos e as notas no mesmo registro."
+          "Veja destaques, fotos e tarefas de todos os registros em tela maior."
         ]
       },
       "mac": {
         "heading": "Cuide de gravações longas",
         "alt": "Trecho de áudio e transcrição do Saidfolio no Mac.",
         "points": [
-          "Localize e ouça um trecho específico.",
+          "Pule silêncios e realce a voz para achar trechos em áudios ou vídeos longos.",
           "A transcrição pode continuar ao alternar janelas do Mac. O repouso pode pausá-la.",
           "Salve a cópia revisada e exporte para a pasta que escolher."
         ]
@@ -213,7 +213,7 @@
         "points": [
           "Inicie pelo app do relógio, por uma complicação ou pelo Botão de Ação.",
           "Grave offline mesmo sem o iPhone por perto, com pausa e retomada.",
-          "As gravações seguem para o iPhone emparelhado para transcrição no dispositivo."
+          "Toque em Marcar ao gravar; tempos e áudio vão ao iPhone para transcrição local."
         ]
       }
     }
@@ -221,7 +221,7 @@
   "deepDives": [
     {
       "title": "Um registro para o contexto todo.",
-      "detail": "Comece pelo áudio. Acrescente fotos, texto ou outra gravação quando houver mais a guardar.",
+      "detail": "Comece com áudio. Adicione marcas, notas rápidas, fotos ou extraia localmente o áudio de um vídeo no mesmo registro.",
       "tags": [
         "Áudio original",
         "Fotos e complementos"
@@ -229,7 +229,7 @@
     },
     {
       "title": "Escute e revise uma cópia.",
-      "detail": "Encontre a frase e ouça o áudio original. Corrija nomes, números ou a indicação de quem falou em uma cópia separada.",
+      "detail": "Pule silêncios e ouça o original. Aplique dicionário pessoal e falantes em uma cópia separada.",
       "tags": [
         "Marcas de tempo",
         "Revisão separada"
@@ -245,7 +245,7 @@
     },
     {
       "title": "Leve seu trabalho com você.",
-      "detail": "Exporte a transcrição original e a cópia revisada separadamente em TXT, ou em legendas SRT quando a marcação de tempo for válida. Compartilhe notas em Markdown ou crie um relatório em PDF com fotos e texto.",
+      "detail": "Copie texto limpo com um toque ou exporte TXT e SRT separados; compartilhe Markdown ou relatórios PDF com marcações.",
       "tags": [
         "Formatos abertos",
         "Relatórios com fotos"

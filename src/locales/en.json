@@ -63,7 +63,7 @@
   "policyTitle": "Privacy, in plain language.",
   "policyDescription": "How Saidfolio handles recordings, photos, transcripts, on-device notes, optional iCloud copies, language resources and support.",
   "policyLead": "Saidfolio is developed by LuoPK. Speech recognition and supported note generation run on your device. Your records are local by default. You can choose to sync copies through your own iCloud account. This policy also covers system language resources, the website and support.",
-  "effective": "Last updated: December 16, 2026",
+  "effective": "Last updated: December 23, 2026",
   "policy": [
     [
       "Recordings and transcripts",
@@ -75,7 +75,7 @@
     ],
     [
       "Permissions",
-      "Microphone access is requested when you choose to record. Audio files are accessed when you explicitly select them through the system file picker. You can manage microphone permission in system settings. Denying permission does not authorize background recording."
+      "Microphone access is requested when you choose to record. Audio files are accessed when you explicitly select them through the system file picker. You can manage microphone permission in system settings. Denying permission does not authorize background recording. If you enable optional follow-up reminders or biometric lock, notification permission is requested only when you schedule a reminder, and Face ID / Touch ID runs locally through Apple’s system framework without leaving your device."
     ],
     [
       "Analytics, advertising, and diagnostics",
@@ -168,7 +168,7 @@
       "Field visits",
       "Lectures",
       "Voice memos",
-      "Imported audio"
+      "Audio & video"
     ]
   },
   "thesis": {
@@ -186,7 +186,7 @@
         "heading": "Capture it while it’s happening",
         "alt": "Saidfolio recording and quote search screens on iPhone.",
         "points": [
-          "Start with the microphone, then add photos or a text note.",
+          "Start recording, drop live markers, quick notes, or photos without cutting audio.",
           "A recording you started can continue when the screen locks.",
           "Find a line again without scrubbing through the whole file."
         ]
@@ -197,14 +197,14 @@
         "points": [
           "Review long transcripts on a larger screen.",
           "Keep the original audio close while editing.",
-          "Add photos and notes to the same record."
+          "Review highlights, photos, and tasks across every record on a larger canvas."
         ]
       },
       "mac": {
         "heading": "Work through longer recordings",
         "alt": "Saidfolio for Mac showing an audio passage and its transcript.",
         "points": [
-          "Find and replay a specific part of a recording.",
+          "Skip silence, boost voice, and jump to exact quotes inside long audio or video.",
           "Switching Mac windows can keep transcription running. Sleep can pause it.",
           "Save a corrected copy and export files to a folder you choose."
         ]
@@ -215,7 +215,7 @@
         "points": [
           "Start a voice memo from the watch app, a complication or the Action Button.",
           "Record offline even without your iPhone nearby, with pause and resume.",
-          "Recordings transfer to your paired iPhone for on-device transcription."
+          "Tap Mark while recording; timestamps and audio sync to iPhone for on-device transcription."
         ]
       }
     }
@@ -223,7 +223,7 @@
   "deepDives": [
     {
       "title": "Everything belongs to one record.",
-      "detail": "Start with an audio recording. Add photos, your own text or another audio clip when there is more to keep.",
+      "detail": "Start with an audio recording. Add live markers, quick notes, photos, or extract audio locally from a video file—all in one record.",
       "tags": [
         "Original audio",
         "Photos and additions"
@@ -231,7 +231,7 @@
     },
     {
       "title": "Listen closely. Edit a copy.",
-      "detail": "Find the matching line and replay its original audio. Fix a name, number or speaker label in a separate copy.",
+      "detail": "Find the matching line, skip silence, and replay its original audio. Apply your personal dictionary or speaker labels on a separate copy.",
       "tags": [
         "Source timestamps",
         "Separate edits"
@@ -247,7 +247,7 @@
     },
     {
       "title": "Take your work with you.",
-      "detail": "Export the original transcript and corrected copy separately as TXT, or as SRT when timing is valid. Share notes as Markdown or make a PDF report with photos and text.",
+      "detail": "Copy filler-free Clean Copy in one tap, or export original and corrected TXT/SRT separately. Share notes as Markdown or timestamped PDF reports.",
       "tags": [
         "Open formats",
         "Photo reports"

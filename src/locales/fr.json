@@ -63,7 +63,7 @@
   "policyTitle": "La confidentialité, en clair.",
   "policyDescription": "Gestion des enregistrements, des photos, des transcriptions, des notes locales, des copies iCloud facultatives et des demandes d’assistance.",
   "policyLead": "Saidfolio est développé par LuoPK. La reconnaissance vocale et la génération de notes compatible s’effectuent sur l’appareil. Les fiches y sont conservées par défaut. Vous pouvez activer les copies dans votre compte iCloud. Cette politique couvre aussi les ressources linguistiques, le site et l’assistance.",
-  "effective": "Dernière mise à jour : 16 décembre 2026",
+  "effective": "Dernière mise à jour : 23 décembre 2026",
   "policy": [
     [
       "Enregistrements et textes",
@@ -75,7 +75,7 @@
     ],
     [
       "Autorisations",
-      "Le microphone est demandé lorsque vous choisissez d’enregistrer. Vous sélectionnez les fichiers avec le sélecteur système et gérez le microphone dans les réglages système. Un refus n’autorise pas un enregistrement en arrière-plan."
+      "Le microphone est demandé lorsque vous choisissez d’enregistrer. Vous sélectionnez les fichiers avec le sélecteur système et gérez le microphone dans les réglages système. Un refus n’autorise pas un enregistrement en arrière-plan. Si vous activez les rappels ou le verrouillage biométrique, l’autorisation de notification n’est demandée qu’à la création d’un rappel, et Face ID / Touch ID reste local."
     ],
     [
       "Analyses, publicité et diagnostic",
@@ -166,7 +166,7 @@
       "Visites de terrain",
       "Cours et conférences",
       "Mémos vocaux",
-      "Audio importé"
+      "Audio et vidéo"
     ]
   },
   "thesis": {
@@ -184,7 +184,7 @@
         "heading": "Enregistrez sur le moment",
         "alt": "Écrans d’enregistrement et de recherche de Saidfolio sur iPhone.",
         "points": [
-          "Commencez au micro, puis ajoutez photos et texte.",
+          "Enregistrez et ajoutez marqueurs, notes ou photos sans couper le son.",
           "Un enregistrement en cours peut continuer lorsque l’écran se verrouille.",
           "Retrouvez un passage à partir d’une phrase."
         ]
@@ -195,14 +195,14 @@
         "points": [
           "Lisez les transcriptions longues sur grand écran.",
           "Écoutez l’original pendant la correction.",
-          "Gardez les photos et les notes dans la même fiche."
+          "Parcourez points forts, photos et tâches de toutes vos fiches sur grand écran."
         ]
       },
       "mac": {
         "heading": "Avancez sur de longs enregistrements",
         "alt": "Extrait audio et transcription dans Saidfolio sur Mac.",
         "points": [
-          "Repérez et réécoutez un passage précis.",
+          "Saut des silences et voix amplifiée pour retrouver vite un extrait audio ou vidéo.",
           "La transcription peut continuer lorsque vous changez de fenêtre. La veille peut la suspendre.",
           "Enregistrez une copie corrigée et exportez-la vers le dossier de votre choix."
         ]
@@ -213,7 +213,7 @@
         "points": [
           "Démarrez depuis l’app Watch, une complication ou le bouton Action.",
           "Enregistrez hors ligne sans iPhone à portée, avec pause et reprise.",
-          "Transfert vers votre iPhone jumelé pour la transcription sur l’appareil."
+          "Touchez Marquer en direct ; repères et audio se synchronisent vers l’iPhone."
         ]
       }
     }
@@ -221,7 +221,7 @@
   "deepDives": [
     {
       "title": "Une fiche pour tout le contexte.",
-      "detail": "Commencez par un enregistrement. Ajoutez des photos, du texte ou un nouvel extrait audio au fil du temps.",
+      "detail": "Commencez par l’audio. Ajoutez marqueurs, notes rapides, photos ou extrayez localement le son d’une vidéo dans la même fiche.",
       "tags": [
         "Audio original",
         "Photos et ajouts"
@@ -229,7 +229,7 @@
     },
     {
       "title": "Écoutez, puis corrigez une copie.",
-      "detail": "Retrouvez la phrase et écoutez l’original. Rectifiez un nom, un nombre ou le nom de la personne qui parle dans une copie distincte.",
+      "detail": "Sautez les silences et réécoutez l’original. Appliquez dictionnaire personnel et intervenants sur une copie séparée.",
       "tags": [
         "Repères temporels",
         "Copie distincte"
@@ -245,7 +245,7 @@
     },
     {
       "title": "Emportez votre travail.",
-      "detail": "Exportez séparément la transcription originale et la copie corrigée en TXT, ou en sous-titres SRT lorsque les repères temporels sont valides. Partagez vos notes en Markdown ou créez un rapport PDF avec photos et texte.",
+      "detail": "Copiez un texte propre en un geste ou exportez TXT et SRT séparément. Partagez en Markdown ou en rapport PDF horodaté.",
       "tags": [
         "Formats ouverts",
         "Rapports illustrés"

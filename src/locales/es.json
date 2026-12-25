@@ -63,7 +63,7 @@
   "policyTitle": "La privacidad, con claridad.",
   "policyDescription": "Tratamiento de grabaciones, fotos, transcripciones, notas locales, copias de iCloud opcionales, recursos de idioma y soporte.",
   "policyLead": "Saidfolio es obra de LuoPK. El reconocimiento de voz y la generación de notas admitida se ejecutan en tu dispositivo. Los registros son locales por defecto. Puedes habilitar copias en tu cuenta de iCloud. Esta política también abarca los recursos de idioma, el sitio y el soporte.",
-  "effective": "Última actualización: 16 de diciembre de 2026",
+  "effective": "Última actualización: 23 de diciembre de 2026",
   "policy": [
     [
       "Grabaciones y textos",
@@ -75,7 +75,7 @@
     ],
     [
       "Permisos",
-      "El micrófono se solicita al elegir grabar. Tú seleccionas los archivos mediante el sistema y gestionas permisos en sus ajustes. Rechazar no autoriza grabación en segundo plano."
+      "El micrófono se solicita al elegir grabar. Tú seleccionas los archivos mediante el sistema y gestionas permisos en sus ajustes. Rechazar no autoriza grabación en segundo plano. Si activas recordatorios locales o bloqueo biométrico, las notificaciones se piden solo al programar un aviso y Face ID / Touch ID funciona solo en el dispositivo."
     ],
     [
       "Analítica, anuncios y diagnósticos",
@@ -166,7 +166,7 @@
       "Visitas de campo",
       "Clases y charlas",
       "Notas de voz",
-      "Audio importado"
+      "Audio y vídeo"
     ]
   },
   "thesis": {
@@ -184,7 +184,7 @@
         "heading": "Graba en el momento",
         "alt": "Vistas de grabación y búsqueda de frases de Saidfolio en iPhone.",
         "points": [
-          "Empieza con el micrófono y luego añade fotos o texto.",
+          "Graba y añade marcas, notas rápidas o fotos sin cortar el sonido.",
           "Una grabación ya iniciada puede continuar al bloquear la pantalla.",
           "Encuentra un fragmento por las palabras que recuerdas."
         ]
@@ -195,14 +195,14 @@
         "points": [
           "Revisa transcripciones largas en una pantalla más amplia.",
           "Escucha el original mientras corriges la copia.",
-          "Mantén las fotos y notas en el mismo registro."
+          "Revisa destacados, fotos y tareas de todos tus registros en pantalla grande."
         ]
       },
       "mac": {
         "heading": "Trabaja con grabaciones largas",
         "alt": "Fragmento de audio y transcripción de Saidfolio en Mac.",
         "points": [
-          "Busca y escucha un pasaje determinado.",
+          "Salta silencios y realza la voz para ubicar frases en audios o vídeos largos.",
           "Al cambiar de ventana en el Mac, la transcripción puede continuar. El reposo puede pausarla.",
           "Guarda la copia corregida y expórtala a la carpeta que elijas."
         ]
@@ -213,7 +213,7 @@
         "points": [
           "Empieza una nota de voz desde la app, una complicación o el botón Acción.",
           "Graba sin conexión aunque no lleves el iPhone cerca, con pausa y reanudación.",
-          "Las grabaciones se transfieren a tu iPhone enlazado para transcribirse en el dispositivo."
+          "Pulsa Marcar al grabar; tiempos y audio pasan al iPhone para transcribirse en local."
         ]
       }
     }
@@ -221,7 +221,7 @@
   "deepDives": [
     {
       "title": "Un registro con todo el contexto.",
-      "detail": "Empieza grabando audio y agrega fotos, texto o más grabaciones conforme las necesites.",
+      "detail": "Empieza con audio. Añade marcas, notas rápidas, fotos o extrae en local el sonido de un vídeo dentro del mismo registro.",
       "tags": [
         "Audio original",
         "Fotos y añadidos"
@@ -229,7 +229,7 @@
     },
     {
       "title": "Escucha y corrige una copia.",
-      "detail": "Recupera la frase y escucha el audio original. Corrige nombres, números y etiquetas de hablantes en una copia independiente.",
+      "detail": "Salta silencios y escucha el original. Aplica tu diccionario personal y hablantes sobre una copia aparte.",
       "tags": [
         "Marcas de tiempo",
         "Copia independiente"
@@ -245,7 +245,7 @@
     },
     {
       "title": "Llévate tu trabajo.",
-      "detail": "Exporta por separado la transcripción original y la copia corregida en TXT, o como subtítulos SRT cuando los tiempos son válidos. Comparte notas en Markdown o crea un informe PDF con fotos y texto.",
+      "detail": "Copia texto limpio en un toque o exporta TXT y SRT por separado; comparte Markdown o informes PDF con marcas de tiempo.",
       "tags": [
         "Formatos abiertos",
         "Informes con fotos"
