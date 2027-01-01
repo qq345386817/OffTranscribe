@@ -386,3 +386,148 @@ mark { padding-inline: .14em; border-radius: 3px; color: var(--ink); background:
   [data-js="1"][data-reveal-ready] [data-reveal] { opacity: 1 !important; translate: none !important }
   .site-header, .back-top { display: none !important }
 }
+
+/* Curated motion & Liquid Glass enhancements */
+.sf-glass-defs { position: absolute; inline-size: 0; block-size: 0; pointer-events: none; overflow: hidden }
+.header::before {
+  background: color-mix(in srgb, var(--paper) 74%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: url(#sf-glass-lens) blur(16px) saturate(165%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 78%, var(--brand-bright)), inset 0 -1px 0 color-mix(in srgb, var(--brand) 14%, transparent), var(--shadow-nav);
+}
+[data-js="1"] .back-top {
+  background: color-mix(in srgb, var(--paper) 76%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: url(#sf-glass-lens) blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 82%, var(--brand-bright)), inset 0 -1px 0 color-mix(in srgb, var(--brand) 14%, transparent), var(--shadow-nav);
+}
+
+/* Tactile press rebound */
+.button, .quote-controls button, .device-tabs button, .demo-player button, .copy-quote {
+  transition: transform var(--duration-micro) var(--ease-spring), background var(--duration-control) var(--ease-out), border-color var(--duration-control) var(--ease-out), color var(--duration-control) var(--ease-out);
+}
+:is(.button, .quote-controls button, .device-tabs button, .demo-player button, .copy-quote):active {
+  transform: scale(.96);
+}
+
+/* Shared sliding pill indicator (Motion FLIP) */
+.device-tabs, .version-choices { position: relative; isolation: isolate }
+:is(.device-tabs, .version-choices)[data-pill-ready]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 4px;
+  left: 0;
+  inline-size: var(--pill-w);
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  transform: translate3d(var(--pill-x), 0, 0);
+  transition: transform var(--duration-control) var(--ease-spring), inline-size var(--duration-control) var(--ease-settle);
+  pointer-events: none;
+}
+:is(.device-tabs, .version-choices)[data-pill-ready] button:is([aria-selected=true], [aria-pressed=true]) {
+  background: transparent;
+  border-color: transparent;
+}
+[data-js="1"] .device-panel {
+  transition: opacity var(--duration-control) var(--ease-editorial), translate var(--duration-control) var(--ease-editorial);
+}
+[data-js="1"] .device-panel[hidden] {
+  opacity: 0;
+  translate: 0 10px;
+}
+
+/* NumberFlow per-digit odometer */
+.nf-wrap { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums }
+.nf-col { display: inline-block; overflow-y: clip; block-size: 1.12em; line-height: 1.12 }
+.nf-reel { display: flex; flex-direction: column; transform: translate3d(0, calc(var(--d, 0) * -1.12em), 0); transition: transform 360ms var(--ease-editorial); will-change: transform }
+.nf-reel span { display: block; block-size: 1.12em; line-height: 1.12; text-align: center }
+
+/* Animate UI optical-center play/pause & copy-quote icon morphs */
+.demo-player button { display: inline-grid; place-items: center }
+.demo-player .play-icon, .demo-player .pause-icon {
+  display: block;
+  grid-area: 1 / 1;
+  transition: opacity var(--duration-micro) var(--ease-editorial), transform var(--duration-micro) var(--ease-spring);
+}
+.demo-player .pause-icon, .demo-player[data-playing] .play-icon {
+  display: block;
+  opacity: 0;
+  transform: scale(.65) rotate(-25deg);
+}
+.demo-player[data-playing] .pause-icon, .demo-player:not([data-playing]) .play-icon {
+  opacity: 1;
+  transform: none;
+}
+.match-origin > span:first-child { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; min-inline-size: 0 }
+.copy-quote {
+  margin-inline-start: auto;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 32px;
+  min-block-size: 32px;
+  padding: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--brand);
+}
+.copy-quote:hover { background: var(--mint) }
+.copy-quote svg {
+  grid-area: 1 / 1;
+  inline-size: 15px;
+  block-size: 15px;
+  transition: opacity var(--duration-micro) var(--ease-editorial), transform var(--duration-micro) var(--ease-spring);
+}
+.copy-quote .copied-icon { opacity: 0; transform: scale(.6) rotate(-20deg) }
+.copy-quote[data-copied] { border-color: var(--signal); color: var(--signal); background: var(--mint) }
+.copy-quote[data-copied] .copy-icon { opacity: 0; transform: scale(.6) rotate(20deg) }
+.copy-quote[data-copied] .copied-icon { opacity: 1; transform: none }
+
+/* Smooth FAQ accordion (CSS Motion — zero JS overhead) */
+:root { interpolate-size: allow-keywords }
+.faq details::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: clip;
+  transition: block-size var(--duration-control) var(--ease-settle), opacity var(--duration-micro) var(--ease-out), content-visibility var(--duration-control) allow-discrete;
+}
+.faq details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* dnd-kit sortable export cards */
+[data-js="1"] [data-sort-item] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform 280ms var(--ease-settle), box-shadow var(--duration-micro) var(--ease-out);
+}
+[data-js="1"] [data-sort-item][data-dragging] {
+  position: relative;
+  z-index: 4;
+  cursor: grabbing;
+  box-shadow: var(--shadow-device);
+  transition: box-shadow var(--duration-micro) var(--ease-out);
+}
+
+/* React Bits staggered hero entrance & low-speed ambient aura */
+@keyframes ambient-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1) }
+  50% { transform: translate3d(-1.6%, 2.2%, 0) scale(1.04) }
+  100% { transform: translate3d(1.4%, -1.4%, 0) scale(0.99) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-js="1"]:not([data-hero-in]) .sf-hero :is(.platform-label, h1 span, .intro, .actions, .availability) {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  [data-js="1"][data-hero-in] .sf-hero :is(.platform-label, h1 span, .intro, .actions, .availability) {
+    transition: opacity var(--duration-scene) var(--ease-editorial) var(--stagger), translate var(--duration-scene) var(--ease-editorial) var(--stagger);
+  }
+  [data-js="1"] .sf-duo:not([data-gone]) .sf-duo-bg::before {
+    animation: ambient-drift var(--duration-ambient) ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}

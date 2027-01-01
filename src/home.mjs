@@ -8,6 +8,8 @@ const screenSizes = { 'iphone-record': [780, 1695], 'iphone-search': [780, 1695]
 const timestamps = ['01:14', '02:36', '04:08'];
 const bars = [12, 18, 25, 15, 28, 46, 32, 55, 37, 22, 34, 50, 71, 88, 63, 41, 52, 26, 34, 58, 40, 21, 34, 43, 29, 19, 13, 8];
 const mono = (text, cls = '') => `<bdi class="mono ${cls}" dir="ltr">${e(text)}</bdi>`;
+const digits = [...'0123456789'].map(d => `<span>${d}</span>`).join('');
+const clock = (text, cls = '') => `<bdi class="mono nf-wrap ${cls}" dir="ltr" aria-label="${e(text)}">${[...text].map(ch => ch >= '0' && ch <= '9' ? `<span class="nf-col" aria-hidden="true"><span class="nf-reel" style="--d:${ch}">${digits}</span></span>` : `<span aria-hidden="true">${e(ch)}</span>`).join('')}</bdi>`;
 const dot = '<span class="status-dot" aria-hidden="true"></span>';
 const platformSpecs = `<div class="platform-specs">${['iOS / iPadOS 26+', 'macOS 26+', 'watchOS 26+', 'TXT · Markdown · SRT · PDF'].map(text => mono(text)).join('')}</div>`;
 const thumbnails = `<div class="photo-thumbs" aria-hidden="true"><span>${icon('image')}</span><span>${icon('image')}</span></div>`;
@@ -29,7 +31,7 @@ function recordScene(demo) {
   return `<div class="sf-scene capture-scene" data-record-scene>
     <div class="phone-status">${mono('09:41')}<span class="phone-island" aria-hidden="true"></span><span>${icon('lock')}${e(demo.onDevice)}</span></div>
     <div class="capture-body"><div class="capture-label"><span class="record-dot" aria-hidden="true"></span>${e(demo.recording)}</div>
-      ${mono('00:42', 'elapsed')}${waveform('record-wave')}<span class="record-stop" aria-hidden="true">${icon('mic')}</span>
+      ${clock('00:42', 'elapsed')}${waveform('record-wave')}<span class="record-stop" aria-hidden="true">${icon('mic')}</span>
     </div>
     <div class="capture-storage"><p>${icon('check')}${e(demo.saved)}</p><div class="photo-row">${thumbnails}<span>${e(demo.photos)}</span></div><p class="append-label">${icon('plus')}${e(demo.append)}</p></div>
     <p class="phone-caption">${e(demo.notice)}</p>
@@ -44,7 +46,7 @@ function searchScene(demo) {
       ${demo.examples.map((example, i) => `<article class="demo-example" data-example>
         <p class="search-field">${icon('search')}${e(example.phrase)}</p>
         <div class="quote-paper">
-          <p class="match-origin">${icon('wave')}${e(demo.recordingLabel)} ${mono(String(i + 2))}<span aria-hidden="true">·</span>${mono(timestamps[i], 'match-time')}</p>
+          <p class="match-origin"><span id="qorigin-${i}">${icon('wave')}${e(demo.recordingLabel)} ${mono(String(i + 2))}<span aria-hidden="true"> · </span>${mono(timestamps[i], 'match-time')}</span><button type="button" class="copy-quote" data-copy-quote data-enhancement aria-labelledby="qorigin-${i}">${icon('copy', 'copy-icon')}${icon('check', 'copied-icon')}</button></p>
           <div data-version="0"><p class="transcript-label">${e(demo.original)}</p><p class="quote-text">${marked(example.original, example.phrase)}</p></div>
           <div data-version="1"><p class="transcript-label">${e(demo.correction)}</p><p class="quote-text">${marked(example.corrected, example.phrase)}</p><p class="speaker">${e(demo.speaker)} · ${e(example.speaker)}</p></div>
         </div>
@@ -52,7 +54,7 @@ function searchScene(demo) {
     </div>
     <div class="demo-player" data-enhancement>
       <button type="button" data-play data-label-play="${e(demo.play)}" data-label-pause="${e(demo.pause)}" aria-label="${e(demo.play)}" aria-pressed="false">${icon('play', 'play-icon')}${icon('pause', 'pause-icon')}</button>
-      <div>${waveform('play-wave')}${mono(timestamps[0], 'player-time')}</div>
+      <div>${waveform('play-wave')}${clock(timestamps[0], 'player-time')}</div>
     </div>
     <p class="original-note">${icon('check')}${e(demo.retained)}</p><p class="phone-caption">${e(demo.notice)}</p>
   </div>`;
@@ -60,14 +62,14 @@ function searchScene(demo) {
 
 function duo(c) {
   const d = c.demo;
-  const headline = c.headline.split('<br>').map(text => `<span>${e(text)}</span>`).join('');
+  const headline = c.headline.split('<br>').map((text, i) => `<span style="--stagger:${70 + i * 70}ms">${e(text)}</span>`).join('');
   return `<div class="sf-duo" data-duo data-stage="record">
     <div class="sf-duo-bg" aria-hidden="true"></div>
     <div class="wrap sf-duo-grid">
       <section class="sf-hero" data-band="hero">
-        <p class="platform-label">${mono('iPhone · iPad · Mac · Apple Watch')}</p><h1>${headline}</h1><p class="intro">${e(c.intro)}</p>
-        <div class="actions"><a class="button" href="${appStoreUrl}" rel="noopener">${icon('download')}${e(c.downloadCta)}</a><a class="button button-secondary" href="#try-demo">${e(d.cta)}${arrow}</a></div>
-        <p class="availability">${dot}${e(c.availability)}</p>
+        <p class="platform-label" style="--stagger:0ms">${mono('iPhone · iPad · Mac · Apple Watch')}</p><h1>${headline}</h1><p class="intro" style="--stagger:210ms">${e(c.intro)}</p>
+        <div class="actions" style="--stagger:280ms"><a class="button" href="${appStoreUrl}" rel="noopener">${icon('download')}${e(c.downloadCta)}</a><a class="button button-secondary" href="#try-demo">${e(d.cta)}${arrow}</a></div>
+        <p class="availability" style="--stagger:340ms">${dot}${e(c.availability)}</p>
       </section>
       <section class="sf-try" id="try-demo" data-band="demo" aria-labelledby="demo-heading">
         <p class="eyebrow">${e(d.eyebrow)}</p><h2 id="demo-heading">${e(d.heading)}</h2><p class="lead">${e(d.intro)}</p>
@@ -113,7 +115,7 @@ function featureArt(c) {
     `<div class="feature-art record-art"><div class="feature-sheet"><strong>${icon('pin')}${e(n.sampleRecord)}</strong><ul class="record-timeline"><li>${icon('mic')}<span>${e(d.recordingLabel)} ${mono('1')}</span>${mono('02:08')}</li><li>${icon('image')}<span>${e(d.photos)}</span>${thumbnails}</li><li>${icon('wave')}<span>${e(d.recordingLabel)} ${mono('2')} <small>${e(n.appended)}</small></span>${mono('01:14')}</li></ul></div></div>`,
     `<div class="feature-art correction-art">${[sample.original,sample.corrected].map((text,i) => `<div class="feature-sheet"><strong>${icon(i ? 'check' : 'file')}${e(i ? d.correction : d.original)}</strong><p>${marked(text,sample.phrase)}</p><small>${i ? `${e(d.speaker)} · ${e(sample.speaker)}` : mono(timestamps[0])}</small></div>`).join('')}</div>`,
     `<div class="feature-art notes-art"><div class="feature-sheet"><strong>${icon('file')}${e(n.note)}</strong><div class="note-summary"><small>${e(n.summary)}</small><p>${e(sample.corrected)}</p></div><small>${e(n.actions)}</small><ul><li>${icon('check')}${e(n.action1)}</li><li>${icon('check')}${e(n.action2)}</li></ul></div></div>`,
-    `<div class="feature-art export-art">${['original.txt','edited.srt','notes.md','report.pdf'].map(file => `<div class="feature-sheet" dir="ltr">${icon('file')}${mono(file)}</div>`).join('')}</div>`
+    `<div class="feature-art export-art" data-sortable>${['original.txt','edited.srt','notes.md','report.pdf'].map(file => `<div class="feature-sheet" dir="ltr" data-sort-item draggable="true">${icon('file')}${mono(file)}</div>`).join('')}</div>`
   ];
 }
 
