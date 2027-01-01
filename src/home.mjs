@@ -13,7 +13,7 @@ const digits = [...'0123456789'].map(d => `<span>${d}</span>`).join('');
 const clock = (text, cls = '') => `<bdi class="mono nf-wrap ${cls}" dir="ltr" aria-label="${e(text)}">${[...text].map(ch => ch >= '0' && ch <= '9' ? `<span class="nf-col" aria-hidden="true"><span class="nf-reel" style="--d:${ch}">${digits}</span></span>` : `<span aria-hidden="true">${e(ch)}</span>`).join('')}</bdi>`;
 const dot = '<span class="status-dot" aria-hidden="true"></span>';
 const platformSpecs = `<div class="platform-specs">${['iOS / iPadOS 26+', 'macOS 26+', 'watchOS 26+', androidRelease.minOsLabel, 'TXT · Markdown · SRT · PDF'].map(text => mono(text)).join('')}</div>`;
-const apkMeta = c => `<details class="apk-meta"><summary>${icon('android')}<span>${e(c.androidMetaLabel)}</span>${mono(`v${androidRelease.version} · ${androidRelease.sizeLabel}`)}</summary><div class="apk-meta-body"><p>${e(c.androidMetaNote)}</p><p class="apk-meta-specs">${mono(`${androidRelease.minOsLabel} · ${androidRelease.abis.join(' / ')}`)} · <a href="${androidRelease.artifactURL}" rel="noopener">GitHub Release</a></p><p class="apk-sha"><span dir="ltr">SHA-256</span> <code class="mono" dir="ltr">${e(androidRelease.sha256)}</code></p></div></details>`;
+const apkMeta = c => `<details class="apk-meta"><summary>${icon('android')}<span>${e(c.androidMetaLabel)}</span>${mono(`v${androidRelease.version} · ${androidRelease.sizeLabel}`)}</summary><div class="apk-meta-body"><p>${e(c.androidMetaNote)}</p><p class="apk-meta-specs">${mono(`${androidRelease.minOsLabel} · ${androidRelease.abis.join(' / ')}`)} · <a href="${androidRelease.downloadURL}" download="${androidRelease.fileName}" rel="noopener">${mono(androidRelease.fileName)}</a></p><p class="apk-sha"><span dir="ltr">SHA-256</span> <code class="mono" dir="ltr">${e(androidRelease.sha256)}</code></p></div></details>`;
 const thumbnails = `<div class="photo-thumbs" aria-hidden="true"><span>${icon('image')}</span><span>${icon('image')}</span></div>`;
 const waveform = (type = '') => `<div class="waveform ${type}" dir="ltr" aria-hidden="true">${bars.map((height, i) => `<i style="--bar:${height}%;--delay:${(i % 8) * -90}ms"></i>`).join('')}</div>`;
 
@@ -70,7 +70,7 @@ function duo(c) {
     <div class="wrap sf-duo-grid">
       <section class="sf-hero" data-band="hero">
         <p class="platform-label" style="--stagger:0ms">${mono('iPhone · iPad · Mac · Apple Watch · Android')}</p><h1>${headline}</h1><p class="intro" style="--stagger:210ms">${e(c.intro)}</p>
-        <div class="actions" style="--stagger:280ms"><a class="button" href="${appStoreUrl}" rel="noopener">${icon('download')}${e(c.downloadCta)}</a><a class="button button-secondary" href="${androidRelease.publicPath}" download="${androidRelease.fileName}">${icon('android')}${e(c.androidDownloadCta)}</a><a class="button button-secondary" href="#try-demo">${e(d.cta)}${arrow}</a></div>
+        <div class="actions" style="--stagger:280ms"><a class="button" href="${appStoreUrl}" rel="noopener">${icon('download')}${e(c.downloadCta)}</a><a class="button button-secondary" href="${androidRelease.downloadURL}" download="${androidRelease.fileName}" rel="noopener">${icon('android')}${e(c.androidDownloadCta)}</a><a class="button button-secondary" href="#try-demo">${e(d.cta)}${arrow}</a></div>
         <p class="availability" style="--stagger:340ms">${dot}${e(c.availability)}</p>
         ${apkMeta(c)}
       </section>
@@ -146,7 +146,7 @@ export function renderHome(c, locale) {
     </div></section>
     <section class="wrap closing-sections" data-band="closing" aria-labelledby="questions-heading">
       <div class="faq-home" data-reveal><h2 id="questions-heading">${e(c.questionsHeading)}</h2><div class="faq">${renderFaq([0,6,10,11].map(i => c.faqs[i]))}</div><a class="text-link" href="${c.prefix}support/">${e(c.nav[2])}${arrow}</a></div>
-      <div class="closing" data-reveal><img src="/assets/app-icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><h2>${e(c.closing.heading)}</h2><div class="actions"><a class="button" href="${appStoreUrl}" rel="noopener">${icon('download')}${e(c.downloadCta)}</a><a class="button button-secondary" href="${androidRelease.publicPath}" download="${androidRelease.fileName}">${icon('android')}${e(c.androidDownloadCta)}</a><a class="button button-secondary" href="${c.prefix}support/">${e(c.closing.contact)}</a></div><p class="availability">${dot}${e(c.availability)}</p>${apkMeta(c)}</div>
+      <div class="closing" data-reveal><img src="/assets/app-icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><h2>${e(c.closing.heading)}</h2><div class="actions"><a class="button" href="${appStoreUrl}" rel="noopener">${icon('download')}${e(c.downloadCta)}</a><a class="button button-secondary" href="${androidRelease.downloadURL}" download="${androidRelease.fileName}" rel="noopener">${icon('android')}${e(c.androidDownloadCta)}</a><a class="button button-secondary" href="${c.prefix}support/">${e(c.closing.contact)}</a></div><p class="availability">${dot}${e(c.availability)}</p>${apkMeta(c)}</div>
     </section>
   </main>`;
 }

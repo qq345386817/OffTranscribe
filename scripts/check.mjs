@@ -123,11 +123,11 @@ for (const language of languages) {
       assert.equal(app.name, content[language.key].appName);
       assert.equal(app['@id'], `${origin}/#app`);
       assert.equal(app.creativeWorkStatus, 'Published');
-      assert.deepEqual(app.downloadUrl, [appStoreUrl, `${origin}${androidRelease.publicPath}`]);
+      assert.deepEqual(app.downloadUrl, [appStoreUrl, androidRelease.downloadURL]);
       assert.equal(app.offers?.price, '0');
       assert.ok(app.operatingSystem.includes('watchOS 26+') && app.operatingSystem.includes(androidRelease.minOsLabel));
       assert.ok(html.includes(`href="${appStoreUrl}"`), `${route}: missing App Store CTA link`);
-      assert.ok(html.includes(`href="${androidRelease.publicPath}"`), `${route}: missing Android APK link`);
+      assert.ok(html.includes(`href="${androidRelease.downloadURL}"`), `${route}: missing Android APK R2 link`);
       assert.ok(!('aggregateRating' in app));
       for (const feature of app.featureList) assert.ok(html.includes(feature.replaceAll('&','&amp;')), `${route}: structured feature must be visible`);
       assert.deepEqual([...html.matchAll(/data-band="([^"]+)"/g)].map(match => match[1]), bands);
@@ -177,10 +177,9 @@ for (const [slot, limit] of Object.entries(sizes)) {
   }
 }
 assert.ok(total <= 1050000, 'Sixteen required capture files exceed 1050 KB');
-const apkBuf = await readFile(new URL(`.${androidRelease.publicPath}`, root));
-assert.equal(apkBuf.length, androidRelease.bytes, 'Staged Android APK byte size mismatch');
-assert.equal(createHash('sha256').update(apkBuf).digest('hex'), androidRelease.sha256, 'Staged Android APK SHA-256 mismatch');
-assert.ok(headers.includes('/downloads/*.apk') && headers.includes('application/vnd.android.package-archive'));
+await assert.rejects(access(new URL('downloads', root)), 'Android APK must be served from Cloudflare R2, not bundled in dist/');
+const redirects = await read('_redirects');
+assert.ok(redirects.includes(`/downloads/${androidRelease.fileName} ${androidRelease.downloadURL} 302`), 'Missing R2 redirect rule');
 const missing = await read('404.html');
 verifyScripts(missing, '/404.html');
 assert.ok(missing.includes('content="noindex"') && !missing.includes('rel="canonical"'));
@@ -188,5 +187,6 @@ assert.match(await read('robots.txt'), new RegExp('Sitemap: ' + origin + '/sitem
 const deployment = JSON.parse(await read('deployment.json'));
 assert.equal(deployment.appName, content.en.appName);
 assert.equal(deployment.canonicalPages, 33);
+assert.equal(deployment.androidRelease?.downloadURL, androidRelease.downloadURL);
 assert.equal(deployment.androidRelease?.sha256, androidRelease.sha256);
-console.log(`PASS: ${languages.length} locales / ${urls.length} pages, nine home sections, 5 devices, live App Store + Android APK (${apkBuf.length} B), metadata and SEO parity, vetted ${interaction.length} B script / ${gzipSync(interaction).length} B gzip, ${total} B across sixteen required captures.`);
+console.log(`PASS: ${languages.length} locales / ${urls.length} pages, nine home sections, 5 devices, live App Store + Cloudflare R2 Android APK (${androidRelease.downloadURL}), metadata and SEO parity, vetted ${interaction.length} B script / ${gzipSync(interaction).length} B gzip, ${total} B across sixteen required captures.`);

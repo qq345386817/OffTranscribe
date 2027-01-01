@@ -4,8 +4,3 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; upgrade-insecure-requests
-
-/downloads/*.apk
-  Content-Type: application/vnd.android.package-archive
-  Content-Disposition: attachment
-  Cache-Control: public, max-age=3600
