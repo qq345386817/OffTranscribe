@@ -1,0 +1,19 @@
+{
+  "android": {
+    "version": "1.1.0",
+    "versionCode": 14,
+    "minSdk": 26,
+    "minOsLabel": "Android 8.0+",
+    "fileName": "Saidfolio-1.1.0.apk",
+    "publicPath": "/downloads/Saidfolio-1.1.0.apk",
+    "artifactURL": "https://github.com/qq345386817/OffTranscribe/releases/download/android-v1.1.0-build14/Saidfolio-1.1.0.apk",
+    "bytes": 7265934,
+    "sizeLabel": "6.9 MB",
+    "sha256": "9f4c7647e53f8c5bd32581eeb5e8c1f0f4cb5629ae72f70e49f953649d7c2b94",
+    "abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "releaseTag": "android-v1.1.0-build14"
+  }
+}

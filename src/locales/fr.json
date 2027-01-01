@@ -176,8 +176,8 @@
   },
   "workflowLead": "Du premier enregistrement aux notes finales, revenez à la source pour vérifier un détail.",
   "devices": {
-    "heading": "Saidfolio sur iPhone, iPad, Mac et Apple Watch",
-    "intro": "Le même flux centré sur la voix sur quatre appareils Apple.",
+    "heading": "Saidfolio sur iPhone, iPad, Mac, Apple Watch et Android",
+    "intro": "Retrouvez le même flux centré sur la voix sur vos appareils Apple et sur Android.",
     "englishCaptures": "Captures de l’app en anglais.",
     "platforms": {
       "iphone": {
@@ -214,6 +214,15 @@
           "Démarrez depuis l’app Watch, une complication ou le bouton Action.",
           "Enregistrez hors ligne sans iPhone à portée, avec pause et reprise.",
           "Touchez Marquer en direct ; repères et audio se synchronisent vers l’iPhone."
+        ]
+      },
+      "android": {
+        "heading": "Le même flux vocal sur Android",
+        "alt": "Écrans d’enregistrement et de recherche par citation de Saidfolio sur Android.",
+        "points": [
+          "Lancez un enregistrement depuis l’app, le widget d’écran d’accueil ou une tuile de réglages rapides.",
+          "Utilisez la reconnaissance vocale Android sur l’appareil par défaut ou téléchargez des modèles Whisper en local.",
+          "Recherchez une citation, éditez une copie distincte, ajoutez des photos et exportez en TXT, SRT, Markdown ou PDF."
         ]
       }
     }
@@ -269,5 +278,8 @@
     "Première version gratuite, sans suivi ni compte",
     "La première version est sans abonnement, achat intégré ni limite d’essai. Saidfolio ne contient ni publicité, ni suivi, ni mesure d’usage, ni compte développeur."
   ],
-  "downloadCta": "Télécharger dans l’App Store"
+  "downloadCta": "Télécharger dans l’App Store",
+  "androidDownloadCta": "Télécharger l’APK Android",
+  "androidMetaLabel": "Détails de l’APK Android et SHA-256",
+  "androidMetaNote": "APK signé en téléchargement direct pour Android 8.0+. Gratuit, sans publicité ni suivi ; reconnaissance vocale sur l’appareil par défaut avec modèles Whisper en option."
 }

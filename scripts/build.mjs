@@ -1,4 +1,4 @@
-import { mkdir, writeFile, readFile, cp, rm } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, cp, rm, access } from 'node:fs/promises';
 import { appStoreUrl, content, origin, updated, github } from '../src/content.mjs';
 import { languages } from '../src/languages.mjs';
 import { arrow, escape, icon, renderFaq } from '../src/markup.mjs';
@@ -6,10 +6,35 @@ import { renderHome } from '../src/home.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
+const release = JSON.parse(await readFile(new URL('../src/release.json', import.meta.url), 'utf8'));
+const androidRelease = release.android;
+
+async function stageAndroidApk(android, outDir) {
+  const localPath = new URL(`../downloads/${android.fileName}`, import.meta.url);
+  let bytes;
+  try {
+    await access(localPath);
+    bytes = await readFile(localPath);
+  } catch {
+    const res = await fetch(android.artifactURL, { redirect: 'follow' });
+    if (!res.ok) throw new Error(`Failed to fetch Android APK (${res.status}): ${android.artifactURL}`);
+    bytes = Buffer.from(await res.arrayBuffer());
+  }
+  const MAX_PAGES_BYTES = 25 * 1024 * 1024;
+  if (bytes.length > MAX_PAGES_BYTES) throw new Error(`Android APK exceeds 25 MiB Cloudflare Pages limit: ${bytes.length}`);
+  if (bytes.length !== android.bytes) throw new Error(`Android APK byte length mismatch: got ${bytes.length}, expected ${android.bytes}`);
+  const actualSha = createHash('sha256').update(bytes).digest('hex');
+  if (actualSha !== android.sha256) throw new Error(`Android APK SHA-256 mismatch: got ${actualSha}, expected ${android.sha256}`);
+  const dlDir = new URL('downloads/', outDir);
+  await mkdir(dlDir, { recursive: true });
+  await writeFile(new URL(android.fileName, dlDir), bytes);
+}
+
 const out = new URL('../dist/', import.meta.url);
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(new URL('../public/', import.meta.url), out, { recursive: true });
+await stageAndroidApk(androidRelease, out);
 const tokens = JSON.parse(await readFile(new URL('../design-system/tokens.json', import.meta.url), 'utf8'));
 const rules = [];
 const darkRules = [];
@@ -58,8 +83,8 @@ function layout(locale, page, body, title, description, noindex = false) {
   schema['@id'] = `${canonical}#${page || 'website'}`;
   if (!page && !noindex) schema.mainEntity = {
     '@type': 'SoftwareApplication', '@id': `${origin}/#app`, name: c.appName,
-    url: `${origin}${c.prefix}`, downloadUrl: appStoreUrl, description: c.intro,
-    applicationCategory: 'ProductivityApplication', operatingSystem: ['iOS 26+', 'iPadOS 26+', 'watchOS 26+', 'macOS 26+'],
+    url: `${origin}${c.prefix}`, downloadUrl: [appStoreUrl, `${origin}${androidRelease.publicPath}`], description: c.intro,
+    applicationCategory: 'ProductivityApplication', operatingSystem: ['iOS 26+', 'iPadOS 26+', 'watchOS 26+', 'macOS 26+', androidRelease.minOsLabel],
     inLanguage: languages.map(language => language.lang), isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     creativeWorkStatus: 'Published', image: `${origin}/assets/app-icon.png`,
@@ -70,7 +95,7 @@ function layout(locale, page, body, title, description, noindex = false) {
   const themeDark = typeof canvasToken === 'string' ? canvasToken : (canvasToken.dark || canvasToken.light);
   return `<!doctype html>
 <html lang="${c.lang}" dir="${c.dir || 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="theme-color" media="(prefers-color-scheme: light)" content="${themeLight}"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="${themeDark}"><meta name="google-site-verification" content="pv4XuOXnl0JMd90xPgUzJcC5JU2HUZamajjTr78mhSY"><meta name="msvalidate.01" content="EB3CD126168CE9A9F8662F6EE364500E">${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">${alternate}<link rel="alternate" hreflang="x-default" href="${origin}${pathFor('en', page)}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Saidfolio"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}/assets/app-icon.png"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="1024"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/touch-icon.png"><link rel="stylesheet" href="${tokenPath}"><link rel="stylesheet" href="${stylePath}"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script><script src="${interactionPath}" defer></script></head>
-<body id="top"><svg class="sf-glass-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="sf-glass-lens" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.014 0.022" numOctaves="2" seed="7" result="noise"/><feGaussianBlur in="noise" stdDeviation="1.8" result="lens"/><feDisplacementMap in="SourceGraphic" in2="lens" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><a class="skip" href="#main">${c.skip}</a><header class="site-header"><div class="wrap header"><a class="brand" href="${c.prefix}"><img src="/assets/favicon.png" alt="" width="32" height="32">Saidfolio</a><nav aria-label="${c.navigation}">${nav}</nav>${languageMenu}</div></header>${body}<footer class="site-footer"><div class="wrap footer"><div><a class="brand footer-brand" href="${c.prefix}"><img src="/assets/favicon.png" alt="" width="32" height="32">Saidfolio</a><p class="footer-formats" dir="ltr">iPhone · iPad · Mac · Apple Watch</p><p class="footer-formats" dir="ltr">TXT · Markdown · SRT · PDF</p></div><nav aria-label="${c.navigation}">${nav}<a href="${appStoreUrl}" rel="noopener">App Store</a><a href="${github}">GitHub</a></nav><p class="copyright">${c.footer}</p></div></footer>${top}</body></html>`;
+<body id="top"><svg class="sf-glass-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="sf-glass-lens" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.014 0.022" numOctaves="2" seed="7" result="noise"/><feGaussianBlur in="noise" stdDeviation="1.8" result="lens"/><feDisplacementMap in="SourceGraphic" in2="lens" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><a class="skip" href="#main">${c.skip}</a><header class="site-header"><div class="wrap header"><a class="brand" href="${c.prefix}"><img src="/assets/favicon.png" alt="" width="32" height="32">Saidfolio</a><nav aria-label="${c.navigation}">${nav}</nav>${languageMenu}</div></header>${body}<footer class="site-footer"><div class="wrap footer"><div><a class="brand footer-brand" href="${c.prefix}"><img src="/assets/favicon.png" alt="" width="32" height="32">Saidfolio</a><p class="footer-formats" dir="ltr">iPhone · iPad · Mac · Apple Watch · Android</p><p class="footer-formats" dir="ltr">TXT · Markdown · SRT · PDF</p></div><nav aria-label="${c.navigation}">${nav}<a href="${appStoreUrl}" rel="noopener">App Store</a><a href="${androidRelease.publicPath}" download="${androidRelease.fileName}">Android APK</a><a href="${github}">GitHub</a></nav><p class="copyright">${c.footer}</p></div></footer>${top}</body></html>`;
 }
 
 for (const [locale, c] of Object.entries(content)) {
@@ -99,6 +124,7 @@ await writeFile(new URL('deployment.json', out), JSON.stringify({
   commit: /^[a-f0-9]{40}$/.test(commit || '') ? commit : null,
   contentUpdated: updated, appName: content.en.appName, appAvailability: 'live', appStoreId: '6840204638',
   metadataSHA256: createHash('sha256').update(await readFile(new URL('../src/app-metadata.json', import.meta.url))).digest('hex'),
+  androidRelease: { version: androidRelease.version, versionCode: androidRelease.versionCode, sha256: androidRelease.sha256, bytes: androidRelease.bytes, publicPath: androidRelease.publicPath },
   canonicalPages: urls.length
 }, null, 2) + '\n');
 console.log(`Built ${urls.length} canonical pages, design tokens, a real 404, sitemap, and robots.txt.`);

@@ -31,6 +31,14 @@ p + p { margin-block-start: var(--space-4) }
 .text-link:hover { text-decoration: underline }
 [dir=rtl] .arrow { transform: scaleX(-1) }
 .availability { display: flex; align-items: baseline; gap: var(--space-2); color: var(--muted); font-size: var(--size-small); line-height: var(--leading-small) }
+.apk-meta { margin-block-start: var(--space-3); max-inline-size: 38rem; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--paper); font-size: var(--size-small); color: var(--muted); text-align: start }
+.apk-meta summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: 8px 12px; min-block-size: 44px; color: var(--ink); font-weight: 600 }
+.apk-meta summary svg { color: var(--brand) }
+.apk-meta summary .mono { margin-inline-start: auto; color: var(--muted) }
+.apk-meta-body { padding: 0 12px 12px; display: grid; gap: 6px; border-block-start: 1px solid var(--line); padding-block-start: 10px }
+.apk-meta-specs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+.apk-sha { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 12px }
+.apk-sha code { white-space: normal; word-break: break-all; color: var(--ink) }
 .status-dot, .record-dot { display: inline-block; flex: 0 0 8px; inline-size: 8px; block-size: 8px; border-radius: 50%; align-self: center; background: var(--signal) }
 [data-enhancement], .back-top { display: none }
 [data-js="1"] :is(.quote-controls, .demo-player, .device-tabs) { display: flex }
@@ -202,8 +210,8 @@ mark { padding-inline: .14em; border-radius: 3px; color: var(--ink); background:
 .device-media { --media-height: clamp(335px, 36vw, 460px); block-size: var(--media-height); display: flex; align-items: center; justify-content: center; min-inline-size: 0; gap: clamp(6px, 2vw, 22px); }
 .device-shot { overflow: clip; background: var(--deep); box-shadow: var(--shadow-device); border: 5px solid var(--deep); }
 .device-shot img { inline-size: 100%; block-size: auto; }
-.iphone-shot { inline-size: min(43%, 196px, calc((var(--media-height) - 17px) * .46)); border-radius: clamp(13px, 2.5vw, 26px); }
-.iphone-shot:nth-child(2) { transform: translateY(12px) }
+.iphone-shot, .android-shot { inline-size: min(43%, 196px, calc((var(--media-height) - 17px) * .46)); border-radius: clamp(13px, 2.5vw, 26px); }
+.iphone-shot:nth-child(2), .android-shot:nth-child(2) { transform: translateY(12px) }
 .ipad-shot { inline-size: min(100%, 570px, calc((var(--media-height) - 10px) * 1.33)); border-radius: clamp(13px, 2.5vw, 20px); }
 .mac-shot { inline-size: min(100%, calc((var(--media-height) - 10px) * 1.6)); border-radius: clamp(8px, 1.5vw, 16px); }
 .watch-shot { inline-size: min(44%, 212px, calc((var(--media-height) - 24px) * .84)); border-radius: clamp(24px, 3.6vw, 42px); border-width: 7px; }

@@ -176,8 +176,8 @@
   },
   "workflowLead": "Von der ersten Aufnahme bis zur fertigen Notiz kannst du jedes Detail am Original prüfen.",
   "devices": {
-    "heading": "Saidfolio auf iPhone, iPad, Mac und Apple Watch",
-    "intro": "Derselbe sprachgeführte Ablauf auf vier Apple-Geräten.",
+    "heading": "Saidfolio auf iPhone, iPad, Mac, Apple Watch und Android",
+    "intro": "Derselbe sprachorientierte Ablauf auf Apple-Geräten und Android.",
     "englishCaptures": "App-Aufnahmen auf Englisch.",
     "platforms": {
       "iphone": {
@@ -214,6 +214,15 @@
           "Sprachnotiz über Watch-App, Komplikation oder Aktionstaste starten.",
           "Auch ohne iPhone in Reichweite offline aufnehmen, pausieren und fortsetzen.",
           "Beim Aufnehmen Markieren tippen; Zeitmarken und Ton landen lokal am iPhone."
+        ]
+      },
+      "android": {
+        "heading": "Derselbe Sprach-Workflow auf Android",
+        "alt": "Saidfolio-Aufnahme- und Zitatsuche-Ansichten auf Android.",
+        "points": [
+          "Starte Aufnahmen direkt aus der App, per Startbildschirm-Widget oder Schnelleinstellungs-Kachel.",
+          "Nutze standardmäßig die lokale Android-Spracherkennung oder lade optional Whisper-Modelle aufs Gerät.",
+          "Finde Zitate, bearbeite separate Kopien, füge Fotos hinzu und exportiere TXT, SRT, Markdown oder PDF."
         ]
       }
     }
@@ -269,5 +278,8 @@
     "Kostenloser Start ohne Analyse und Konto",
     "Die erste Version hat kein Abo, keine In-App-Käufe und kein Testminutenlimit. Saidfolio verzichtet auf Werbung, Tracking, App-Analysen und Entwicklerkonten."
   ],
-  "downloadCta": "Im App Store laden"
+  "downloadCta": "Im App Store laden",
+  "androidDownloadCta": "Android-APK laden",
+  "androidMetaLabel": "Android-APK-Details & SHA-256",
+  "androidMetaNote": "Signierte Direkt-Download-APK für Android 8.0+. Kostenlos, ohne Werbung oder Analyse; standardmäßig lokale Spracherkennung mit optionalen Whisper-Modellen."
 }

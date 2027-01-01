@@ -177,8 +177,8 @@
   },
   "workflowLead": "録音からメモの完成まで、確かめたい部分はいつでも元の音声に戻れます。",
   "devices": {
-    "heading": "iPhone・iPad・Mac・Apple Watch で使う Saidfolio",
-    "intro": "声から始める同じ流れを、4つのデバイスで。",
+    "heading": "iPhone、iPad、Mac、Apple Watch、Android の Saidfolio",
+    "intro": "Apple デバイスと Android で、同じ音声ファーストの体験を使えます。",
     "englishCaptures": "アプリの画面は英語表示です。",
     "platforms": {
       "iphone": {
@@ -215,6 +215,15 @@
           "Watch アプリ、コンプリケーション、アクションボタンからすぐ録音。",
           "iPhone が手元になくてもオフライン録音でき、一時停止と再開に対応。",
           "録音中の「マーク」時刻と原音をペアリングしたiPhoneへ同期し、端末内で文字起こしします。"
+        ]
+      },
+      "android": {
+        "heading": "Android でも同じ音声ファーストのワークフロー",
+        "alt": "Android 上の Saidfolio 録音・フレーズ検索画面。",
+        "points": [
+          "アプリ本体、ホーム画面ウィジェット、クイック設定タイルからすぐ録音を開始できます。",
+          "既定で Android の端末内音声認識を使用し、必要に応じて Whisper モデルをローカルに導入できます。",
+          "フレーズ検索、別コピー編集、写真添付、TXT・SRT・Markdown・PDF レポート書き出しに対応します。"
         ]
       }
     }
@@ -270,5 +279,8 @@
     "初版は無料、分析やアカウントなし",
     "初版はサブスクリプション、アプリ内課金、試用時間の制限なし。広告やトラッキング、利用状況の分析、開発者アカウントもありません。"
   ],
-  "downloadCta": "App Store でダウンロード"
+  "downloadCta": "App Store でダウンロード",
+  "androidDownloadCta": "Android APK をダウンロード",
+  "androidMetaLabel": "Android APK の詳細と SHA-256",
+  "androidMetaNote": "Android 8.0+ 向けの署名済み直接インストール APK。無料・広告や計測なし。既定で端末内音声認識を使い、必要に応じて Whisper モデルをローカル取得できます。"
 }

@@ -178,8 +178,8 @@
   },
   "workflowLead": "From the first recording to the finished notes, come back to the source whenever a detail matters.",
   "devices": {
-    "heading": "Saidfolio on iPhone, iPad, Mac and Apple Watch",
-    "intro": "See the same voice-first workflow across four Apple devices.",
+    "heading": "Saidfolio on iPhone, iPad, Mac, Apple Watch and Android",
+    "intro": "See the same voice-first workflow across Apple devices and Android.",
     "englishCaptures": "App captures shown in English.",
     "platforms": {
       "iphone": {
@@ -216,6 +216,15 @@
           "Start a voice memo from the watch app, a complication or the Action Button.",
           "Record offline even without your iPhone nearby, with pause and resume.",
           "Tap Mark while recording; timestamps and audio sync to iPhone for on-device transcription."
+        ]
+      },
+      "android": {
+        "heading": "The same voice-first workflow on Android",
+        "alt": "Saidfolio recording and quote search screens on Android.",
+        "points": [
+          "Start recording from the app, Home Screen widget, or Quick Settings tile with foreground capture.",
+          "Use Android on-device speech recognition by default, or download optional Whisper models locally.",
+          "Search quotes, edit separate copies, attach photos, and export TXT, SRT, Markdown, or PDF reports."
         ]
       }
     }
@@ -271,5 +280,8 @@
     "Free first release, no analytics or account",
     "Use the first release without a subscription, in-app purchase or minute limit. Saidfolio has no advertising, tracking, app analytics or developer account."
   ],
-  "downloadCta": "Download on the App Store"
+  "downloadCta": "Download on the App Store",
+  "androidDownloadCta": "Download Android APK",
+  "androidMetaLabel": "Android APK details & SHA-256",
+  "androidMetaNote": "Signed direct-download APK for Android 8.0+. Free, no ads or analytics; uses on-device speech recognition by default with optional Whisper downloads."
 }

@@ -176,8 +176,8 @@
   },
   "workflowLead": "Da primeira gravação às notas prontas, volte à fonte sempre que precisar conferir um detalhe.",
   "devices": {
-    "heading": "Saidfolio no iPhone, iPad, Mac e Apple Watch",
-    "intro": "O mesmo fluxo começando pela voz em quatro dispositivos Apple.",
+    "heading": "Saidfolio no iPhone, iPad, Mac, Apple Watch e Android",
+    "intro": "O mesmo fluxo focado em voz em dispositivos Apple e no Android.",
     "englishCaptures": "Capturas do app em inglês.",
     "platforms": {
       "iphone": {
@@ -214,6 +214,15 @@
           "Inicie pelo app do relógio, por uma complicação ou pelo Botão de Ação.",
           "Grave offline mesmo sem o iPhone por perto, com pausa e retomada.",
           "Toque em Marcar ao gravar; tempos e áudio vão ao iPhone para transcrição local."
+        ]
+      },
+      "android": {
+        "heading": "O mesmo fluxo focado em voz no Android",
+        "alt": "Telas de gravação e busca por trechos do Saidfolio no Android.",
+        "points": [
+          "Inicie gravações pelo app, widget da tela inicial ou bloco de Configurações Rápidas com captura contínua.",
+          "Use o reconhecimento de voz local do Android por padrão ou baixe modelos Whisper no aparelho.",
+          "Pesquise trechos, edite cópias separadas, anexe fotos e exporte em TXT, SRT, Markdown ou PDF."
         ]
       }
     }
@@ -269,5 +278,8 @@
     "Primeira versão grátis, sem análise ou conta",
     "A primeira versão não tem assinatura, compra no app ou limite de minutos. Saidfolio não usa publicidade, rastreamento, análise de uso ou contas do desenvolvedor."
   ],
-  "downloadCta": "Baixar na App Store"
+  "downloadCta": "Baixar na App Store",
+  "androidDownloadCta": "Baixar APK para Android",
+  "androidMetaLabel": "Detalhes do APK Android e SHA-256",
+  "androidMetaNote": "APK assinado para download direto no Android 8.0+. Gratuito, sem anúncios nem telemetria; reconhecimento de voz local por padrão e modelos Whisper opcionais."
 }

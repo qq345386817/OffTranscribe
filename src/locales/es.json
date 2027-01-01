@@ -176,8 +176,8 @@
   },
   "workflowLead": "Desde la primera grabación hasta las notas finales, vuelve al audio cuando necesites confirmar algo.",
   "devices": {
-    "heading": "Saidfolio en iPhone, iPad, Mac y Apple Watch",
-    "intro": "El mismo flujo de trabajo con voz en cuatro dispositivos Apple.",
+    "heading": "Saidfolio en iPhone, iPad, Mac, Apple Watch y Android",
+    "intro": "El mismo flujo centrado en la voz en dispositivos Apple y Android.",
     "englishCaptures": "Capturas de la app en inglés.",
     "platforms": {
       "iphone": {
@@ -214,6 +214,15 @@
           "Empieza una nota de voz desde la app, una complicación o el botón Acción.",
           "Graba sin conexión aunque no lleves el iPhone cerca, con pausa y reanudación.",
           "Pulsa Marcar al grabar; tiempos y audio pasan al iPhone para transcribirse en local."
+        ]
+      },
+      "android": {
+        "heading": "El mismo flujo centrado en la voz en Android",
+        "alt": "Pantallas de grabación y búsqueda de citas de Saidfolio en Android.",
+        "points": [
+          "Empieza a grabar desde la app, el widget de inicio o un mosaico de ajustes rápidos en primer plano.",
+          "Usa el reconocimiento de voz local de Android por defecto o descarga modelos Whisper en tu dispositivo.",
+          "Busca frases exactas, edita copias independientes, adjunta fotos y exporta en TXT, SRT, Markdown o PDF."
         ]
       }
     }
@@ -269,5 +278,8 @@
     "Primera versión gratis, sin analítica ni cuenta",
     "La primera versión no tiene suscripciones, compras integradas ni límite de minutos. Saidfolio no incluye publicidad, rastreo, analítica de uso ni cuentas del desarrollador."
   ],
-  "downloadCta": "Descargar en el App Store"
+  "downloadCta": "Descargar en el App Store",
+  "androidDownloadCta": "Descargar APK de Android",
+  "androidMetaLabel": "Detalles del APK de Android y SHA-256",
+  "androidMetaNote": "APK firmado de descarga directa para Android 8.0+. Gratis, sin anuncios ni analítica; reconocimiento de voz en el dispositivo por defecto y modelos Whisper opcionales."
 }

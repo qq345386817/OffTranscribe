@@ -1,17 +1,19 @@
-import { readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { appStoreUrl } from './content.mjs';
 import { arrow, escape as e, icon, renderFaq } from './markup.mjs';
 
+const { android: androidRelease } = JSON.parse(await readFile(new URL('./release.json', import.meta.url), 'utf8'));
 const screenFiles = new Set(await readdir(new URL('../public/assets/screens/', import.meta.url)));
-const devices = [['iphone', 'iPhone', 'phone'], ['ipad', 'iPad', 'tablet'], ['mac', 'Mac', 'desktop'], ['watch', 'Apple Watch', 'watch']];
-const screenSizes = { 'iphone-record': [780, 1695], 'iphone-search': [780, 1695], 'ipad-workspace': [1120, 840], 'mac-workspace': [1280, 800], 'watch-home': [416, 496], 'watch-recording': [416, 496] };
+const devices = [['iphone', 'iPhone', 'phone'], ['ipad', 'iPad', 'tablet'], ['mac', 'Mac', 'desktop'], ['watch', 'Apple Watch', 'watch'], ['android', 'Android', 'android']];
+const screenSizes = { 'iphone-record': [780, 1695], 'iphone-search': [780, 1695], 'ipad-workspace': [1120, 840], 'mac-workspace': [1280, 800], 'watch-home': [416, 496], 'watch-recording': [416, 496], 'android-record': [780, 1695], 'android-search': [780, 1695] };
 const timestamps = ['01:14', '02:36', '04:08'];
 const bars = [12, 18, 25, 15, 28, 46, 32, 55, 37, 22, 34, 50, 71, 88, 63, 41, 52, 26, 34, 58, 40, 21, 34, 43, 29, 19, 13, 8];
 const mono = (text, cls = '') => `<bdi class="mono ${cls}" dir="ltr">${e(text)}</bdi>`;
 const digits = [...'0123456789'].map(d => `<span>${d}</span>`).join('');
 const clock = (text, cls = '') => `<bdi class="mono nf-wrap ${cls}" dir="ltr" aria-label="${e(text)}">${[...text].map(ch => ch >= '0' && ch <= '9' ? `<span class="nf-col" aria-hidden="true"><span class="nf-reel" style="--d:${ch}">${digits}</span></span>` : `<span aria-hidden="true">${e(ch)}</span>`).join('')}</bdi>`;
 const dot = '<span class="status-dot" aria-hidden="true"></span>';
-const platformSpecs = `<div class="platform-specs">${['iOS / iPadOS 26+', 'macOS 26+', 'watchOS 26+', 'TXT · Markdown · SRT · PDF'].map(text => mono(text)).join('')}</div>`;
+const platformSpecs = `<div class="platform-specs">${['iOS / iPadOS 26+', 'macOS 26+', 'watchOS 26+', androidRelease.minOsLabel, 'TXT · Markdown · SRT · PDF'].map(text => mono(text)).join('')}</div>`;
+const apkMeta = c => `<details class="apk-meta"><summary>${icon('android')}<span>${e(c.androidMetaLabel)}</span>${mono(`v${androidRelease.version} · ${androidRelease.sizeLabel}`)}</summary><div class="apk-meta-body"><p>${e(c.androidMetaNote)}</p><p class="apk-meta-specs">${mono(`${androidRelease.minOsLabel} · ${androidRelease.abis.join(' / ')}`)} · <a href="${androidRelease.artifactURL}" rel="noopener">GitHub Release</a></p><p class="apk-sha"><span dir="ltr">SHA-256</span> <code class="mono" dir="ltr">${e(androidRelease.sha256)}</code></p></div></details>`;
 const thumbnails = `<div class="photo-thumbs" aria-hidden="true"><span>${icon('image')}</span><span>${icon('image')}</span></div>`;
 const waveform = (type = '') => `<div class="waveform ${type}" dir="ltr" aria-hidden="true">${bars.map((height, i) => `<i style="--bar:${height}%;--delay:${(i % 8) * -90}ms"></i>`).join('')}</div>`;
 
@@ -67,9 +69,10 @@ function duo(c) {
     <div class="sf-duo-bg" aria-hidden="true"></div>
     <div class="wrap sf-duo-grid">
       <section class="sf-hero" data-band="hero">
-        <p class="platform-label" style="--stagger:0ms">${mono('iPhone · iPad · Mac · Apple Watch')}</p><h1>${headline}</h1><p class="intro" style="--stagger:210ms">${e(c.intro)}</p>
-        <div class="actions" style="--stagger:280ms"><a class="button" href="${appStoreUrl}" rel="noopener">${icon('download')}${e(c.downloadCta)}</a><a class="button button-secondary" href="#try-demo">${e(d.cta)}${arrow}</a></div>
+        <p class="platform-label" style="--stagger:0ms">${mono('iPhone · iPad · Mac · Apple Watch · Android')}</p><h1>${headline}</h1><p class="intro" style="--stagger:210ms">${e(c.intro)}</p>
+        <div class="actions" style="--stagger:280ms"><a class="button" href="${appStoreUrl}" rel="noopener">${icon('download')}${e(c.downloadCta)}</a><a class="button button-secondary" href="${androidRelease.publicPath}" download="${androidRelease.fileName}">${icon('android')}${e(c.androidDownloadCta)}</a><a class="button button-secondary" href="#try-demo">${e(d.cta)}${arrow}</a></div>
         <p class="availability" style="--stagger:340ms">${dot}${e(c.availability)}</p>
+        ${apkMeta(c)}
       </section>
       <section class="sf-try" id="try-demo" data-band="demo" aria-labelledby="demo-heading">
         <p class="eyebrow">${e(d.eyebrow)}</p><h2 id="demo-heading">${e(d.heading)}</h2><p class="lead">${e(d.intro)}</p>
@@ -90,7 +93,7 @@ function deviceShowcase(c, locale) {
   let hasEnglishFallback = false;
   const panels = devices.map(([key,name]) => {
     const platform = d.platforms[key];
-    const slots = key === 'iphone' ? ['iphone-record','iphone-search'] : key === 'watch' ? ['watch-home','watch-recording'] : [`${key}-workspace`];
+    const slots = key === 'iphone' ? ['iphone-record','iphone-search'] : key === 'android' ? ['android-record','android-search'] : key === 'watch' ? ['watch-home','watch-recording'] : [`${key}-workspace`];
     const images = slots.map((slot, i) => {
       const localized = [`${slot}-${imageLocale}.webp`, `${slot}-${locale}.webp`].find(candidate => screenFiles.has(candidate));
       const file = localized ?? `${slot}-en.webp`;
@@ -143,7 +146,7 @@ export function renderHome(c, locale) {
     </div></section>
     <section class="wrap closing-sections" data-band="closing" aria-labelledby="questions-heading">
       <div class="faq-home" data-reveal><h2 id="questions-heading">${e(c.questionsHeading)}</h2><div class="faq">${renderFaq([0,6,10,11].map(i => c.faqs[i]))}</div><a class="text-link" href="${c.prefix}support/">${e(c.nav[2])}${arrow}</a></div>
-      <div class="closing" data-reveal><img src="/assets/app-icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><h2>${e(c.closing.heading)}</h2><div class="actions"><a class="button" href="${appStoreUrl}" rel="noopener">${icon('download')}${e(c.downloadCta)}</a><a class="button button-secondary" href="${c.prefix}support/">${e(c.closing.contact)}</a></div><p class="availability">${dot}${e(c.availability)}</p></div>
+      <div class="closing" data-reveal><img src="/assets/app-icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><h2>${e(c.closing.heading)}</h2><div class="actions"><a class="button" href="${appStoreUrl}" rel="noopener">${icon('download')}${e(c.downloadCta)}</a><a class="button button-secondary" href="${androidRelease.publicPath}" download="${androidRelease.fileName}">${icon('android')}${e(c.androidDownloadCta)}</a><a class="button button-secondary" href="${c.prefix}support/">${e(c.closing.contact)}</a></div><p class="availability">${dot}${e(c.availability)}</p>${apkMeta(c)}</div>
     </section>
   </main>`;
 }

@@ -178,8 +178,8 @@
   },
   "workflowLead": "从第一段录音到整理成稿，遇到需要核实的细节，随时回到原声。",
   "devices": {
-    "heading": "在 iPhone、iPad、Mac 和 Apple Watch 上使用 Saidfolio",
-    "intro": "同一套语音优先流程，覆盖四类 Apple 设备。",
+    "heading": "在 iPhone、iPad、Mac、Apple Watch 与 Android 上使用 Saidfolio",
+    "intro": "同一套语音优先流程，覆盖 Apple 设备与 Android 手机。",
     "englishCaptures": "App 截图为英文界面。",
     "platforms": {
       "iphone": {
@@ -216,6 +216,15 @@
           "从手表端、表盘复杂功能或操作按钮一键开始录音。",
           "离开 iPhone 也能离线录制，支持录音中暂停与继续。",
           "录制中轻点「标记」打下时间锚点，与原声一并传回 iPhone 设备端转写。"
+        ]
+      },
+      "android": {
+        "heading": "同样的语音优先体验，现已登陆 Android",
+        "alt": "Android 上的 Saidfolio 录音与原话搜索界面。",
+        "points": [
+          "支持从应用首页、桌面微件或快捷设置磁贴一键开录，前台服务持续保存原声。",
+          "默认调用 Android 设备端语音识别，也可按需在本地下载 Whisper 大模型离线转写。",
+          "支持按原话搜索、独立校对副本、照片附件以及 TXT / SRT / Markdown / PDF 报告导出。"
         ]
       }
     }
@@ -271,5 +280,8 @@
     "首版免费，无统计，无账号",
     "首版没有订阅、内购或试用分钟限制。Saidfolio 不使用广告、跟踪或应用内统计，也不要求注册开发者账号。"
   ],
-  "downloadCta": "在 App Store 下载"
+  "downloadCta": "在 App Store 下载",
+  "androidDownloadCta": "下载 Android APK",
+  "androidMetaLabel": "Android APK 信息与 SHA-256 校验",
+  "androidMetaNote": "已签名的 Android 8.0+ 直装 APK，免费无广告无统计；默认使用设备端语音识别，可按需在本地下载 Whisper 大模型。"
 }
